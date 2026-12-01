@@ -6,7 +6,15 @@
   <atom:link href="https://guropsp.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>GURO PSP articles on iGaming payments: how to improve deposit approval rates, set up routing and cascading, handle decline codes and manage providers.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 24 Nov 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Casino Payments in Australia and New Zealand: Two Different Paths</title>
+    <link>https://guropsp.com/blog/casino-payments-australia-new-zealand/</link>
+    <guid isPermaLink="true">https://guropsp.com/blog/casino-payments-australia-new-zealand/</guid>
+    <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Markets</category>
+    <description>Australia is closing off online casino and payments to illegal sites, New Zealand is licensing it. What this means for an operator’s cashier, methods and PSPs.</description>
+  </item>
   <item>
     <title>Casino Payments in Canada: Cards, Interac and the Risks</title>
     <link>https://guropsp.com/blog/casino-payments-canada/</link>

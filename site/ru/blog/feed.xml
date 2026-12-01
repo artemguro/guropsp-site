@@ -6,7 +6,15 @@
   <atom:link href="https://guropsp.com/ru/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи GURO PSP о платежах в iGaming: как повысить проходимость депозитов, настроить роутинг и каскадинг, работать с кодами отказа и провайдерами.</description>
   <language>ru</language>
-  <lastBuildDate>Tue, 24 Nov 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Платежи казино в Австралии и Новой Зеландии: два разных пути</title>
+    <link>https://guropsp.com/ru/blog/casino-payments-australia-new-zealand/</link>
+    <guid isPermaLink="true">https://guropsp.com/ru/blog/casino-payments-australia-new-zealand/</guid>
+    <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Рынки</category>
+    <description>Австралия закрывает онлайн-казино и платежи к нелегальным сайтам, Новая Зеландия вводит лицензии. Что это значит для кассы, методов оплаты и PSP оператора.</description>
+  </item>
   <item>
     <title>Платежи казино в Канаде: карты, Interac и риски</title>
     <link>https://guropsp.com/ru/blog/casino-payments-canada/</link>

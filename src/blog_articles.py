@@ -918,4 +918,98 @@ CANADA = {
  ),
 }
 
-ARTICLES = [GEO, PSP, SMART_ROUTING, APPROVAL, DECLINES, CHECKLIST, ORCHESTRATOR, METRICS, ALERTING, RESERVES, CANADA]
+ANZ = {
+ 'slug': 'casino-payments-australia-new-zealand', 'service': 'payments-audit', 'date': '2026-12-01', 'updated': '2026-12-01',
+ 'ru': dict(
+  title='Платежи казино в Австралии и Новой Зеландии: два разных пути',
+  seo_title='Платежи онлайн-казино в Австралии и Новой Зеландии | GURO PSP',
+  desc='Австралия закрывает онлайн-казино и платежи к нелегальным сайтам, Новая Зеландия вводит лицензии. Что это значит для кассы, методов оплаты и PSP оператора.',
+  tag='Рынки', read='5 мин',
+  lead='Австралию и Новую Зеландию часто объединяют в один регион «ANZ» с похожими игроками и методами оплаты. Но для онлайн-казино эти рынки сейчас движутся в противоположные стороны: Австралия ужесточает запрет и подключает к нему банки, а Новая Зеландия запускает лицензионный режим со своими правилами для депозитов. Разбираем, что из этого следует для кассы и платёжных отношений оператора.',
+  body=[
+   ('h2', 'market', 'Два соседних рынка — две разные модели'),
+   ('table', ['', 'Австралия', 'Новая Зеландия'], [
+     ['Онлайн-казино', 'По Interactive Gambling Act 2001 предлагать онлайн-казино людям в Австралии запрещено; легальна лицензированная ставка на спорт и скачки (без in-play)', 'Online Casino Gambling Act 2026 действует с 1 мая 2026 года; до 15 лицензий, регулятор — Department of Internal Affairs (DIA)'],
+     ['Ключевая дата', 'С января 2027 года банки и другие финансовые организации должны принимать разумные меры, чтобы не пропускать платежи нелегальным гемблинг-сервисам', 'С 1 декабря 2026 года операторы, не подавшие заявку на лицензию, должны прекратить работу с игроками из NZ; выдачу лицензий DIA ожидает с начала 2027 года'],
+     ['Кредит', 'С 11 июня 2024 года онлайн-букмекерам запрещено принимать кредитные карты, привязанные к ним кошельки и криптовалюту', 'Кредитные карты и связанные с кредитом методы как способ депозита запрещены'],
+   ]),
+   ('p', 'Главное для кассы: «ANZ» как единый сегмент не работает. Набор разрешённых методов, требования к оператору и позиция банков различаются принципиально, и ошибка в разметке трафика по стране здесь — это не потерянная конверсия, а прямой регуляторный и платёжный риск.'),
+   ('h2', 'australia', 'Австралия: запрет, который теперь касается и платежей'),
+   ('p', 'Регулятор ACMA годами боролся с офшорными казино через блокировку сайтов и расследования. Новый шаг — финансовый: по опубликованному в ноябре 2026 года руководству ACMA, с января 2027 года банки и другие финансовые организации должны действовать проактивно и на основе оценки рисков, чтобы выявлять и предотвращать переводы с австралийских счетов нелегальным онлайн-гемблинг-сервисам. Детали ACMA обещает уточнять в формальных руководствах.'),
+   ('p', 'Для оператора без австралийского основания вывод простой: это не рынок для онлайн-казино, и попытки «пробить» платежи обходными путями — смена дескрипторов, MCC, транзитные мерчанты — нарушают правила платёжных систем и закон и ведут к закрытию аккаунтов. Для лицензированных букмекеров важно другое: касса должна надёжно отсекать кредитные карты и кошельки, пополненные с кредитной карты, а это сложнее, чем фильтр по типу карты.'),
+   ('cta', 'payments-audit'),
+   ('h2', 'new-zealand', 'Новая Зеландия: лицензия меняет и кассу'),
+   ('p', 'По данным DIA, в аукционе прав на лицензии в октябре 2026 года 11 компаний получили 15 прав на подачу заявок. Новый режим затрагивает платёжную часть напрямую. Помимо запрета кредита, по обзорам юристов, регламент предусматривает один зарегистрированный метод депозита на игрока, 24-часовой период ожидания перед сменой метода, раздельное хранение средств игроков и запрет игроку отменять уже запрошенный вывод. С 1 января 2027 года ставка налога на онлайн-гемблинг, по тем же источникам, вырастает с 12 до 16%.'),
+   ('p', 'Для кассы это значит: привычная схема «много методов, легко переключаться, каскад на альтернативный метод при отказе» в Новой Зеландии сталкивается с правилами регулятора. Каскадировать между провайдерами одного метода — одно, предлагать игроку другой метод депозита — уже вопрос комплаенса.'),
+   ('h2', 'risks', 'Где оператор рискует'),
+   ('ul', [
+     '**Неточное гео.** Трафик из Австралии смешивается с новозеландским или попадает в общий «APAC»-поток, и PSP видит платежи, которые не покрывает ваша лицензия.',
+     '**Кредит через посредника.** Кошелёк или ваучер, пополненный кредитной картой, формально не карта, но под запрет подпадает. Кто и как это определяет в вашей цепочке — вопрос, который стоит задать провайдерам заранее.',
+     '**Каскад против правил.** Логика маршрутизации, которая автоматически предлагает другой метод, может противоречить новозеландскому правилу одного метода депозита.',
+     '**Переходный период.** Операторы, подавшие заявку, могут работать до решения DIA, но, по обзорам Act, не позже 1 июня 2027 года. Платёжным партнёрам нужен понятный статус на каждую дату.',
+     '**Отказы банков без объяснений.** С 2027 года в Австралии часть отказов будет следствием мер банков против нелегального гемблинга, и в данных они могут выглядеть как обычные decline.',
+   ]),
+   ('h2', 'symptoms', 'Признаки, что касса не готова'),
+   ('ul', [
+     '**Метрики считают по региону «ANZ»**, а не по стране и методу.',
+     '**Никто не может показать**, как касса отсекает кредитное финансирование, включая кошельки.',
+     '**Правила маршрутизации одинаковы** для всех рынков и не учитывают локальные ограничения на смену метода.',
+     '**Договоры с PSP не отражают** новый статус оператора в Новой Зеландии.',
+   ]),
+   ('h2', 'parts', 'Из чего состоит задача'),
+   ('p', 'Работа с этим регионом — это не подключение пары локальных методов, а связка лицензионного статуса, разметки трафика, правил кассы и маршрутизации, требований к источнику средств и договоров с провайдерами. Мы разбираем это в рамках платёжного аудита со стороны оператора; общий подход к рынкам описан в статье про анализ платежей по GEO.'),
+   ('p', 'Мы не продаём PSP и не получаем комиссий от провайдеров. Эта статья не является юридической консультацией: регулирование в обеих странах меняется, проверяйте актуальные требования с юристом.'),
+  ],
+  faq=[
+   ('Можно ли принимать игроков онлайн-казино из Австралии?', 'По Interactive Gambling Act предлагать онлайн-казино людям в Австралии запрещено, а с января 2027 года к борьбе с такими платежами подключаются банки. Обходные схемы нарушают закон и правила платёжных систем.'),
+   ('Что меняется для платежей в Новой Зеландии?', 'Лицензированные операторы не могут принимать кредит, а регламент, по обзорам юристов, ограничивает игрока одним зарегистрированным методом депозита со сроком ожидания при смене. Касса и маршрутизация должны это учитывать.'),
+  ],
+ ),
+ 'en': dict(
+  title='Casino Payments in Australia and New Zealand: Two Different Paths',
+  seo_title='Online Casino Payments in Australia and New Zealand | GURO PSP',
+  desc='Australia is closing off online casino and payments to illegal sites, New Zealand is licensing it. What this means for an operator’s cashier, methods and PSPs.',
+  tag='Markets', read='5 min',
+  lead='Australia and New Zealand are often grouped into one “ANZ” region with similar players and payment methods. For online casino, though, the two markets are now moving in opposite directions: Australia is tightening its ban and bringing banks into it, while New Zealand is launching a licensing regime with its own rules for deposits. Here is what that means for an operator’s cashier and payment relationships.',
+  body=[
+   ('h2', 'market', 'Two neighbouring markets, two different models'),
+   ('table', ['', 'Australia', 'New Zealand'], [
+     ['Online casino', 'Under the Interactive Gambling Act 2001, offering online casino to people in Australia is prohibited; licensed sports and racing wagering (not in-play) is legal', 'The Online Casino Gambling Act 2026 has been in force since 1 May 2026; up to 15 licences, regulated by the Department of Internal Affairs (DIA)'],
+     ['Key date', 'From January 2027 banks and other financial entities must take reasonable steps to stop payments to illegal gambling services', 'From 1 December 2026 operators that have not applied for a licence must stop serving NZ players; the DIA expects to issue licences from early 2027'],
+     ['Credit', 'Since 11 June 2024 online wagering operators may not accept credit cards, wallets funded by them or digital currency', 'Credit cards and credit-linked methods are banned as deposit methods'],
+   ]),
+   ('p', 'The key point for the cashier: “ANZ” as a single segment does not work. Permitted methods, operator requirements and banks’ stance differ fundamentally, and mis-tagging traffic by country here is not lost conversion but a direct regulatory and payments risk.'),
+   ('h2', 'australia', 'Australia: a ban that now reaches payments'),
+   ('p', 'The regulator, ACMA, has for years fought offshore casinos through website blocking and investigations. The new step is financial: under guidance ACMA published in November 2026, from January 2027 banks and other financial entities must take a proactive, risk-based approach to identifying and preventing transfers from Australian accounts to illegal online gambling services. ACMA says it may issue formal guidance on the details later.'),
+   ('p', 'For an operator without an Australian basis the conclusion is simple: this is not a market for online casino, and trying to push payments through with workarounds — changed descriptors, MCCs, transit merchants — breaks card scheme rules and the law and leads to closed accounts. For licensed wagering operators the issue is different: the cashier must reliably exclude credit cards and wallets topped up from a credit card, which is harder than filtering by card type.'),
+   ('cta', 'payments-audit'),
+   ('h2', 'new-zealand', 'New Zealand: a licence changes the cashier too'),
+   ('p', 'According to the DIA, 11 companies won 15 rights to apply for licences in the October 2026 auction. The new regime touches payments directly. Besides the credit ban, legal summaries of the regulations describe one registered deposit method per player, a 24-hour wait before a method change takes effect, segregated player funds and a ban on players reversing a requested withdrawal. From 1 January 2027 the online gambling duty, per the same sources, rises from 12% to 16%.'),
+   ('p', 'For the cashier this means the usual pattern — many methods, easy switching, cascading to an alternative method on a decline — runs into the regulator’s rules in New Zealand. Cascading between providers of the same method is one thing; offering the player a different deposit method is a compliance question.'),
+   ('h2', 'risks', 'Where operators take risks'),
+   ('ul', [
+     '**Imprecise geo.** Australian traffic mixes with New Zealand traffic or lands in a general “APAC” flow, and the PSP sees payments your licence doesn’t cover.',
+     '**Credit through an intermediary.** A wallet or voucher funded by a credit card is not a card on paper, but it falls under the ban. Who detects this in your chain, and how, is worth asking providers in advance.',
+     '**Cascading against the rules.** Routing logic that automatically offers another method may conflict with New Zealand’s one-deposit-method rule.',
+     '**The transition period.** Operators that applied may keep operating until the DIA decides, but, per summaries of the Act, no later than 1 June 2027. Payment partners need a clear status for every date.',
+     '**Bank declines without explanation.** From 2027 some declines in Australia will result from banks’ measures against illegal gambling, and in the data they may look like ordinary declines.',
+   ]),
+   ('h2', 'symptoms', 'Signs your cashier isn’t ready'),
+   ('ul', [
+     '**Metrics are tracked for “ANZ”**, not by country and method.',
+     '**Nobody can show** how the cashier excludes credit funding, wallets included.',
+     '**Routing rules are identical** across markets and ignore local limits on switching methods.',
+     '**PSP contracts don’t reflect** the operator’s new status in New Zealand.',
+   ]),
+   ('h2', 'parts', 'What the job involves'),
+   ('p', 'Working with this region is not about plugging in a couple of local methods. It ties together licence status, traffic tagging, cashier and routing rules, source-of-funds requirements and provider contracts. We work through this as part of a payments audit, from the operator side; our article on GEO payment analysis describes the general approach to markets.'),
+   ('p', 'We don’t sell PSPs or take commissions from providers. This article is not legal advice: regulation in both countries is changing, so check current requirements with counsel.'),
+  ],
+  faq=[
+   ('Can online casinos accept players from Australia?', 'Under the Interactive Gambling Act, offering online casino to people in Australia is prohibited, and from January 2027 banks join the effort against such payments. Workarounds break the law and card scheme rules.'),
+   ('What changes for payments in New Zealand?', 'Licensed operators cannot accept credit, and the regulations, per legal summaries, limit a player to one registered deposit method with a waiting period on changes. The cashier and routing must account for this.'),
+  ],
+ ),
+}
+
+ARTICLES = [GEO, PSP, SMART_ROUTING, APPROVAL, DECLINES, CHECKLIST, ORCHESTRATOR, METRICS, ALERTING, RESERVES, CANADA, ANZ]
