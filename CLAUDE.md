@@ -70,3 +70,12 @@ Already covered: approval rate, decline codes, cashier self-check, GEO analysis,
 - 3D hero falls back to the SVG version on software WebGL (no GPU); 30 fps / no MSAA on weak or touch devices.
 - Self-hosted fonts are ready in `src/fonts/` behind `SELF_FONTS` in build.py. Turn it on only after 'woff2' is added to ALLOWED
   in the server's deploy/pull.php (and woff2 caching in .htaccess); otherwise fonts would 404.
+
+## Search engines (set up 3–4 Dec 2026)
+- Google Search Console `sc-domain:guropsp.com`, Bing Webmaster (`https://guropsp.com/`), Yandex Webmaster (`https:guropsp.com:443`, verified by `site/yandex_8a841c9510d8c0d4.html`) — all on Artem's account, used through the built-in browser. Never type passwords.
+- Sitemap submitted to Google and Bing. Yandex sitemap section was read-only on 3.12 (Yandex outage) — add it when it works.
+- IndexNow: the server deploy script pings new (and, after its server copy is updated, changed-`lastmod`) sitemap URLs; Cloudflare Crawler Hints is ON. Cloudflare AI Crawl Control: nothing blocked; Bot Fight Mode / AI Labyrinth OFF — keep it so.
+- robots.txt (generated in build.py) names search and AI bots explicitly; `llms.txt` lists EN and RU articles. www → bare domain is a 301 in `.htaccess`.
+- `deploy/pull.php` in this repo is only a COPY of the server script (`/home/igamzpbl/guropsp-deploy/pull.php`, outside the web root) — changing it here does nothing until it is uploaded via cPanel (needs Artem's login).
+- Scheduled tasks: new/updated pages are submitted to Google/Bing/Yandex on Wed and Sat; weekly search summary on Monday.
+- Rules: no mass templated/AI pages; thin or unreviewed pages get `noindex`; real facts only.
