@@ -4,7 +4,8 @@
  * Runs from cron every 10 minutes. If site/VERSION on GitHub differs from the deployed one,
  * downloads the repo zip and copies the site/ folder into the web root. Never deletes files,
  * never touches /tg/ (bot webhook) or anything outside the web root.
- * Then pings IndexNow (Bing, Yandex) with URLs that are new in sitemap.xml.
+ * Then pings IndexNow (Bing, Yandex, Seznam, Naver via api.indexnow.org) with URLs that are new in sitemap.xml
+ * or whose <lastmod> changed (updated pages).
  */
 declare(strict_types=1);
 
@@ -13,7 +14,7 @@ const BRANCH  = 'main';
 const WEBROOT = '/home/igamzpbl/guropsp.com';
 const DATA    = __DIR__ . '/data';
 const INDEXNOW_KEY = '5f3c9e2a7b1d4c8e9a6f0b2d3c4e5f61';
-const ALLOWED = ['html', 'css', 'js', 'xml', 'txt', 'png', 'jpg', 'jpeg', 'svg', 'ico', 'webmanifest', 'webp', 'htaccess'];
+const ALLOWED = ['html', 'css', 'js', 'xml', 'txt', 'png', 'jpg', 'jpeg', 'svg', 'ico', 'webmanifest', 'webp', 'woff2', 'htaccess'];
 
 @mkdir(DATA, 0750, true);
 $lock = fopen(DATA . '/lock', 'c');
@@ -38,9 +39,15 @@ function http_get(string $url, ?string $saveTo = null): ?string {
     return $saveTo ? 'ok' : (string)$res;
 }
 
+/** @return array<string,string> url => lastmod ('' if none) */
 function sitemap_urls(string $xml): array {
-    preg_match_all('#<loc>([^<]+)</loc>#', $xml, $m);
-    return $m[1] ?? [];
+    preg_match_all('#<url>(.*?)</url>#s', $xml, $blocks);
+    $out = [];
+    foreach ($blocks[1] ?? [] as $b) {
+        if (!preg_match('#<loc>([^<]+)</loc>#', $b, $l)) continue;
+        $out[$l[1]] = preg_match('#<lastmod>([^<]+)</lastmod>#', $b, $d) ? $d[1] : '';
+    }
+    return $out;
 }
 
 $force = in_array('--force', $argv ?? [], true);
@@ -83,9 +90,11 @@ $zip->close();
 file_put_contents(DATA . '/version', $remote);
 logm("deployed $remote: $written files updated, $skipped skipped");
 
-// IndexNow: new URLs from the sitemap (all URLs on the very first run are skipped to avoid spam)
+// IndexNow: URLs that are new or whose lastmod changed (on the very first run nothing is sent, to avoid spam)
 $newSitemap = is_file(WEBROOT . '/sitemap.xml') ? sitemap_urls((string)file_get_contents(WEBROOT . '/sitemap.xml')) : [];
-$fresh = $oldSitemap ? array_values(array_diff($newSitemap, $oldSitemap)) : [];
+$fresh = [];
+if ($oldSitemap) foreach ($newSitemap as $u => $lm) if (!isset($oldSitemap[$u]) || $oldSitemap[$u] !== $lm) $fresh[] = $u;
+$fresh = array_slice($fresh, 0, 10000);
 if ($fresh) {
     $body = json_encode(['host' => 'guropsp.com', 'key' => INDEXNOW_KEY, 'keyLocation' => 'https://guropsp.com/' . INDEXNOW_KEY . '.txt', 'urlList' => $fresh]);
     foreach (['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow'] as $ep) {

@@ -289,6 +289,12 @@ open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (x[0], x[2] if len(x) > 2 else today, altx(*x[1])) for x in URLS)
     + '</urlset>\n')
 open(OUT + '/.htaccess', 'w').write('''# GURO PSP
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # one host for search engines: www -> bare domain (301)
+  RewriteCond %{HTTP_HOST} ^www\\.guropsp\\.com$ [NC]
+  RewriteRule ^ https://guropsp.com%{REQUEST_URI} [R=301,L]
+</IfModule>
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
