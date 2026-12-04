@@ -248,7 +248,10 @@ except Exception as _e:
 os.makedirs(OUT + '/og', exist_ok=True)
 for f in glob.glob(ROOT + '/src/og/*.jpg'): shutil.copy(f, OUT + '/og/' + os.path.basename(f))
 today = datetime.date.today().isoformat()
-open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /tg/\n\nSitemap: https://guropsp.com/sitemap.xml\n')
+# robots.txt: open to everyone; search and AI-search bots are also named explicitly (each named group must repeat the rules).
+_BOTS = ['Googlebot', 'Bingbot', 'YandexBot', 'Applebot', 'DuckDuckBot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot',
+         'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot-Extended']
+open(OUT + '/robots.txt', 'w').write(''.join(f'User-agent: {b}\n' for b in ['*'] + _BOTS) + 'Allow: /\nDisallow: /tg/\n\nSitemap: https://guropsp.com/sitemap.xml\n')
 import blog as BL
 INDEXNOW_KEY = '5f3c9e2a7b1d4c8e9a6f0b2d3c4e5f61'
 for D in (EN, RU):
@@ -276,7 +279,8 @@ _l = ['# GURO PSP', '', '> Payments audit and optimisation for iGaming operators
       '## Services', '- [Payments audit](https://guropsp.com/services/payments-audit/): cashier, PSP, gateway and analytics audit',
       '- [Routing and cascading](https://guropsp.com/services/routing-cascading/): smart routing, cascades, decline-code handling', '', '## Articles']
 _l += [f"- [{A['en']['title']}]({BL.art_url(A, 'en')}): {A['en']['desc']}" for A in sorted(BL.ARTICLES, key=lambda x: x['date'], reverse=True)]
-_l += ['', '## Optional', '- [Russian version](https://guropsp.com/ru/)', '- [GURO ecosystem](https://guropsp.com/ecosystem/)', '']
+_l += ['', '## Статьи на русском'] + [f"- [{A['ru']['title']}]({BL.art_url(A, 'ru')})" for A in sorted(BL.ARTICLES, key=lambda x: x['date'], reverse=True)]
+_l += ['', '## Optional', '- [Russian version](https://guropsp.com/ru/)', '- [GURO ecosystem](https://guropsp.com/ecosystem/)', '- [Blog RSS](https://guropsp.com/blog/feed.xml)', '']
 open(OUT + '/llms.txt', 'w', encoding='utf-8').write('\n'.join(_l))
 open(OUT + '/404.html', 'w', encoding='utf-8').write(open(ROOT + '/src/404.html', encoding='utf-8').read().replace('{{ver}}', VER))
 altx = lambda en, ru: '<xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="ru" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (en, ru, en)

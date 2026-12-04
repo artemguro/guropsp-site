@@ -24,6 +24,21 @@ Pricing: intro call free; consultation EUR 100-150 per hour; initial Tier 1 audi
 - [Card Decline Codes: Why You Can’t Retry Everything](https://guropsp.com/blog/card-decline-codes-cascading/): Why uncontrolled cascading of declines hurts an iGaming operator: soft and hard declines, Visa and Mastercard retry rules, and why every project’s cascade matrix is different.
 - [Casino Cashier Audit: 10 Questions Worth Answering Honestly](https://guropsp.com/blog/casino-cashier-audit-checklist/): A short self-check for an iGaming cashier: 10 questions about the player path, methods, providers, cascading and analytics that show whether your cashier is losing deposits.
 
+## Статьи на русском
+- [Платежи казино в Австралии и Новой Зеландии: два разных пути](https://guropsp.com/ru/blog/casino-payments-australia-new-zealand/)
+- [Платежи казино в Канаде: карты, Interac и риски](https://guropsp.com/ru/blog/casino-payments-canada/)
+- [Роллинг-резервы и задержки выплат: во что они обходятся оператору](https://guropsp.com/ru/blog/rolling-reserve-settlement-delays-igaming/)
+- [Алертинг платежей: почему дашборды не ловят просадки](https://guropsp.com/ru/blog/payment-alerting-igaming/)
+- [Approval rate, конверсия или стоимость депозита: что на самом деле мерить](https://guropsp.com/ru/blog/payment-metrics-approval-rate-vs-conversion/)
+- [Платёжный оркестратор или свой шлюз: в чём реальная разница](https://guropsp.com/ru/blog/payment-orchestrator-vs-in-house-gateway/)
+- [Анализ ГЕО с точки зрения платёжных решений](https://guropsp.com/ru/blog/igaming-geo-payment-analysis/)
+- [Как выбрать PSP для iGaming: что важно понять до подписания](https://guropsp.com/ru/blog/how-to-choose-psp-igaming/)
+- [Что такое смарт-роутинг](https://guropsp.com/ru/blog/smart-routing-igaming/)
+- [Проходимость депозитов в iGaming: где на самом деле теряются деньги](https://guropsp.com/ru/blog/improve-deposit-approval-rate/)
+- [Коды отказа по картам: почему нельзя повторять всё подряд](https://guropsp.com/ru/blog/card-decline-codes-cascading/)
+- [Аудит кассы казино: 10 вопросов, на которые стоит ответить честно](https://guropsp.com/ru/blog/casino-cashier-audit-checklist/)
+
 ## Optional
 - [Russian version](https://guropsp.com/ru/)
 - [GURO ecosystem](https://guropsp.com/ecosystem/)
+- [Blog RSS](https://guropsp.com/blog/feed.xml)
