@@ -79,3 +79,15 @@ Already covered: approval rate, decline codes, cashier self-check, GEO analysis,
 - `deploy/pull.php` in this repo is only a COPY of the server script (`/home/igamzpbl/guropsp-deploy/pull.php`, outside the web root) — changing it here does nothing until it is uploaded via cPanel (needs Artem's login).
 - Scheduled tasks: new/updated pages are submitted to Google/Bing/Yandex on Wed and Sat; weekly search summary on Monday.
 - Rules: no mass templated/AI pages; thin or unreviewed pages get `noindex`; real facts only.
+
+## Quality and budget rules (owner's brief, 4 Dec 2026 — lesson from a sister site demoted by Google for mass AI pages)
+- Never mass-produce templated or AI pages. New sections only in batches of 10–30 pages; the next batch only after Google indexed ≥70% of the previous one.
+- Every page must add something others don't have (real GURO PSP payments experience, tools, anonymised breakdowns). Retelling other articles is not value.
+- Text not proofread by a person must not be indexed: set `'indexable': False` on the article in `src/blog_articles.py`
+  → page gets `noindex, follow` and is left out of blog lists, home block, sitemap, RSS and llms.txt. Remove the key once approved.
+  (Whether new auto-written articles start as `'indexable': False` is pending Artem's decision — see project doc claude/quality-and-budget-rules.md.)
+- Thin pages (< ~300 words of useful text, stubs, filter pages) → noindex. Real facts only; author = real person or the organisation. No black-hat.
+- Claude API (shared balance with other projects, $100/month cap): default model Claude Haiku 5.5; Sonnet/Opus only for a few important texts with a hard daily cap in code;
+  every scheduled API caller needs a daily call limit in code; no generating "in reserve"; cost estimate + Artem's "yes" before any mass generation;
+  a separate API key named `guropsp`.
+- Cross-promotion with the sister media site is allowed only as an external industry outlet — never "our media project".

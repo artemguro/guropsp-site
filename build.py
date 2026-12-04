@@ -259,7 +259,7 @@ for D in (EN, RU):
     os.makedirs(pre + '/blog', exist_ok=True)
     open(pre + '/blog/index.html', 'w', encoding='utf-8').write(BL.render_hub(D['lang'], D, VER))
     open(pre + '/blog/feed.xml', 'w', encoding='utf-8').write(BL.render_rss(D['lang']))
-    for A in BL.ARTICLES:
+    for A in BL.ARTICLES + BL.PENDING:
         os.makedirs(pre + '/blog/' + A['slug'], exist_ok=True)
         open(pre + '/blog/' + A['slug'] + '/index.html', 'w', encoding='utf-8').write(BL.render_article(A, D['lang'], D, VER))
 import ecosystem as ECO

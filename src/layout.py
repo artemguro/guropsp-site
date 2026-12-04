@@ -30,7 +30,7 @@ def nav_links(lang, cur):
     return ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == cur else '', e(t)) for k, u, t in items)
 
 
-def chrome_top(lang, D, ver, title, desc, og_title, url, alt_en, alt_ru, ld, redirect, src, cur='', og_type='website', extra_head='', og_image=None):
+def chrome_top(lang, D, ver, title, desc, og_title, url, alt_en, alt_ru, ld, redirect, src, cur='', og_type='website', extra_head='', og_image=None, robots='index, follow, max-image-preview:large, max-snippet:-1'):
     og_image = og_image or f'{SITE}/og-{lang}.jpg'
     other = 'en' if lang == 'ru' else 'ru'
     home = prefix(lang)
@@ -48,7 +48,7 @@ def chrome_top(lang, D, ver, title, desc, og_title, url, alt_en, alt_ru, ld, red
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="{robots}">
 <meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">

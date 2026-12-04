@@ -1,6 +1,6 @@
 """Blog hub, article pages and RSS feeds."""
 import json, re, datetime, html as H
-from blog_content import ARTICLES, BLOG_UI
+from blog_content import ARTICLES, BLOG_UI, PENDING  # noqa: F401
 from services_content import PAGES as SVC
 from layout import chrome_top, chrome_bottom, prefix, redirect_js, SITE, e
 import os
@@ -156,7 +156,8 @@ def render_article(a, lang, D, ver):
 </main>
 '''
     return chrome_top(lang, D, ver, C['seo_title'], C['desc'], C['title'], url, alt_en, alt_ru, ld_dump(g), redirect,
-                      'blog-' + a['slug'].split('-')[0], cur='blog', og_type='article', extra_head=extra, og_image=og_url(a, lang)) + body + chrome_bottom(lang, D, ver)
+                      'blog-' + a['slug'].split('-')[0], cur='blog', og_type='article', extra_head=extra, og_image=og_url(a, lang),
+                      robots='index, follow, max-image-preview:large, max-snippet:-1' if a.get('indexable', True) else 'noindex, follow') + body + chrome_bottom(lang, D, ver)
 
 
 def card(a, lang, U):
