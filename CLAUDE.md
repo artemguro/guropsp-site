@@ -62,6 +62,10 @@ Already covered: approval rate, decline codes, cashier self-check, GEO analysis,
 7. Netherlands, UK, France: payments in difficult markets — needs fresh web research (payments-audit)
 8. EMI and bank accounts for iGaming businesses — needs fresh web research (payments-audit)
 
+## Deploy log
+- Every notable deploy: back up first (push a `backup/<date>-<what>` branch at the current commit; tag pushes are blocked), then add a row to `DEPLOY_LOG.md`.
+- Links to other GURO sites: brand-name anchor, plain followed link, one per page where relevant; no footer link farms; never link HighRisk.
+
 ## Do not touch
 - `/tg/` on the server (Telegram bot webhook) and anything outside `site/`.
 - `site/yandex_8a841c9510d8c0d4.html` and `site/5f3c9e2a7b1d4c8e9a6f0b2d3c4e5f61.txt` (search engine verification / IndexNow key).
