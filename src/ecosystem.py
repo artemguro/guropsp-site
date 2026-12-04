@@ -5,7 +5,7 @@ from layout import chrome_top, chrome_bottom, prefix, redirect_js, SITE, e
 
 SLUG = 'ecosystem'
 L_ID = 'https://guroid.com/'
-L_SCHOOL = 'https://igaming-school.com/'
+L_SCHOOL = 'https://www.igaming-school.com/'
 L_COMMUNITY = 'https://t.me/GamblingCommunitybot'
 L_OWNER = 'https://t.me/GuroArtem'
 
@@ -24,7 +24,7 @@ T = {
   p_psp=('GURO PSP', 'Payments consulting', 'Audits of the cashier and PSPs, smart routing and cascading, monitoring. For operators that lose deposits.'),
   p_id=('GURO ID', 'Reputation platform', 'A work profile where every deal and hire is confirmed by the other side. Reputation you cannot buy.'),
   p_pgc=('Private Gambling Community', 'Industry community', 'A private Telegram community of 5,000+ people from gambling, betting, fintech, crypto and other verticals.'),
-  p_school=('iGaming School', 'Education', 'Courses on how the industry works, from an introduction to iGaming to C-level tracks, with a verifiable certificate.'),
+  p_school=('iGaming School', 'Education', 'An online school of iGaming professions: live classes with industry leaders and a certificate you can verify by its number.'),
   path_h='How the pieces connect', path_sub='A typical path through GURO. You can enter at any point.',
   path=[('Learn', 'iGaming School gives newcomers and managers a map of the industry.'),
         ('Connect', 'The community is where people find jobs, partners, PSPs and warnings about scammers.'),
@@ -79,7 +79,7 @@ T = {
   p_psp=('GURO PSP', 'Консалтинг по платежам', 'Аудит кассы и PSP, умный роутинг и каскадинг, мониторинг. Для операторов, которые теряют депозиты.'),
   p_id=('GURO ID', 'Платформа репутации', 'Рабочий профиль, где каждую сделку и найм подтверждает вторая сторона. Репутация, которую нельзя купить.'),
   p_pgc=('Private Gambling Community', 'Комьюнити индустрии', 'Закрытое Telegram-сообщество на 5 000+ человек из гемблинга, беттинга, финтеха, крипты и других вертикалей.'),
-  p_school=('iGaming School', 'Обучение', 'Курсы о том, как устроена индустрия: от введения в iGaming до программ для руководителей. С сертификатом, который можно проверить.'),
+  p_school=('iGaming School', 'Обучение', 'Онлайн-школа профессий iGaming: живые занятия с руководителями индустрии, сертификат с проверкой по номеру.'),
   path_h='Как всё связано', path_sub='Типичный путь внутри GURO. Зайти можно с любой точки.',
   path=[('Учиться', 'iGaming School даёт новичкам и менеджерам карту индустрии.'),
         ('Общаться', 'В комьюнити ищут работу, партнёров, PSP и узнают о скамерах.'),
@@ -171,6 +171,13 @@ def render(lang, D, ver):
     cards = ''
     for k, p, link, ext in [('psp', C['p_psp'], h + '#services', False), ('id', C['p_id'], L_ID, True),
                             ('pgc', C['p_pgc'], L_COMMUNITY, True), ('school', C['p_school'], L_SCHOOL, True)]:
+        if k == 'school':
+            # the page's only link to the school site: plain followed link, brand name as anchor text (owner's request, 4 Dec 2026)
+            cards += (f'<div class="eco-card eco-card-ext tilt eco-c-{k}" data-reveal>'
+                      f'<span class="eco-glyph" aria-hidden="true"><i></i></span><span class="rel-k">{e(p[1])}</span>'
+                      f'<strong><a href="{link}" class="eco-card-link" data-cursor="{e(C["open"])}">{e(p[0])}</a></strong><p>{e(p[2])}</p>'
+                      f'<span class="rel-arrow" aria-hidden="true">↗</span></div>')
+            continue
         cards += (f'<a class="eco-card tilt eco-c-{k}" href="#{k}" data-reveal data-cursor="{e(C["more"])}">'
                   f'<span class="eco-glyph" aria-hidden="true"><i></i></span><span class="rel-k">{e(p[1])}</span>'
                   f'<strong>{e(p[0])}</strong><p>{e(p[2])}</p><span class="rel-arrow" aria-hidden="true">→</span></a>')
@@ -268,7 +275,6 @@ def render(lang, D, ver):
       <h2 class="display" data-words>{e(C['sc_h'])}</h2>
       <p class="eco-p" data-reveal>{e(C['sc_p'])}</p>
       <p class="eco-p eco-dim" data-reveal>{e(C['sc_cert'])} {e(C['sc_lang'])}</p>
-      <div class="ctas" data-reveal>{ext_btn(L_SCHOOL, C['sc_cta'], C)}</div>
     </div>
     <ol class="eco-vis courses glass">{courses}</ol>
   </div>
