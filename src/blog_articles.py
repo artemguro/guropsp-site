@@ -185,7 +185,7 @@ PSP = {
  ),
  'en': dict(
   title='How to Choose a PSP for iGaming: What to Understand Before Signing',
-  seo_title='How to Choose a PSP for iGaming: What Matters Before Signing | GURO PSP',
+  seo_title='Choosing a PSP for iGaming: What Matters Before Signing | GURO PSP',
   desc='Why choosing the wrong payment provider for a casino is expensive: PSP types, hidden costs, the contract, technical details and why you shouldn’t compare on rates.',
   tag='Providers', read='5 min',
   lead='A wrong PSP choice costs more than it seems during negotiations: lost deposits, frozen reserves, fines without evidence and months of re-integration. Here is where operators most often go wrong and why choosing a provider isn’t a rate comparison.',
@@ -374,7 +374,7 @@ DECLINES = {
  'slug': 'card-decline-codes-cascading', 'service': 'routing-cascading', 'date': '2026-10-31', 'updated': '2026-11-01',
  'ru': dict(
   title='Коды отказа по картам: почему нельзя повторять всё подряд',
-  seo_title='Коды отказа по картам и каскадинг: почему нельзя повторять всё | GURO PSP',
+  seo_title='Коды отказа и каскадинг: почему нельзя повторять всё | GURO PSP',
   desc='Почему бесконтрольный каскад отказов вредит iGaming-оператору: мягкие и жёсткие отказы, правила повторов Visa и Mastercard и почему матрица каскада у каждого проекта своя.',
   tag='Каскадинг', read='4 мин',
   lead='Каскад спасает часть депозитов, но только если понимать, почему банк отказал. Повторять каждый отказ — значит получать сборы от платёжных систем и портить отношения с эквайерами. Разбираем, почему универсальных правил здесь нет.',

@@ -11,7 +11,7 @@ L_OWNER = 'https://t.me/GuroArtem'
 
 T = {
  'en': dict(
-  title='GURO ecosystem: GURO PSP, GURO ID, community and iGaming School | GURO PSP',
+  title='GURO ecosystem: PSP, GURO ID, community, iGaming School | GURO PSP',
   og='GURO — one team, four products for iGaming',
   desc='GURO PSP is part of GURO: a 5,000+ member iGaming community, the GURO ID reputation platform, iGaming School and payments consulting.',
   nav='Ecosystem', crumb='GURO ecosystem', kicker='GURO ecosystem',
@@ -66,7 +66,7 @@ T = {
   ext='opens in a new tab',
  ),
  'ru': dict(
-  title='Экосистема GURO: GURO PSP, GURO ID, комьюнити и iGaming School | GURO PSP',
+  title='Экосистема GURO: PSP, GURO ID, комьюнити, iGaming School | GURO PSP',
   og='GURO — одна команда, четыре продукта для iGaming',
   desc='GURO PSP — часть GURO: iGaming-комьюнити на 5 000+ человек, платформа репутации GURO ID, iGaming School и консалтинг по платежам.',
   nav='Экосистема', crumb='Экосистема GURO', kicker='Экосистема GURO',

@@ -48,7 +48,7 @@ AUDIT = {
   svc_name='Аудит платежей для iGaming',
  ),
  'en': dict(
-  title='iGaming Payments Audit: Cashier, PSP, Gateway & Approval Rates | GURO PSP',
+  title='iGaming Payments Audit: Cashier, PSP and Approval Rates | GURO PSP',
   desc='Payments audit for iGaming operators: cashier, methods by geo, gateway, routing, cascading and providers. We find where deposits are lost. Tier 1, from €600.',
   og_title='iGaming payments audit — GURO PSP',
   crumb='Payments audit',
