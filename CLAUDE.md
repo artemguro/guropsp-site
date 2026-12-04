@@ -52,6 +52,7 @@ run `python3 build.py`, commit both `src/` and `site/`, push to `main`. That's t
 
 ## Content plan (next topics, in order — skip ones already in `ARTICLES`)
 Already covered: approval rate, decline codes, cashier self-check, GEO analysis, PSP selection, smart routing (BIN, sticky, cascades).
+(Cashier self-check and smart routing were expanded to 500+ words on 4 Dec 2026 at Artem's request — he will proofread them.)
 1. Payment orchestrator vs in-house gateway: what really differs (payments-audit)
 2. Payment metrics: approval rate vs player conversion vs cost per successful deposit — why teams measure the wrong thing (payments-audit)
 3. Smart alerting for payments: why dashboards alone don't catch drops (payments-audit)
@@ -85,7 +86,8 @@ Already covered: approval rate, decline codes, cashier self-check, GEO analysis,
 - Every page must add something others don't have (real GURO PSP payments experience, tools, anonymised breakdowns). Retelling other articles is not value.
 - Text not proofread by a person must not be indexed: set `'indexable': False` on the article in `src/blog_articles.py`
   → page gets `noindex, follow` and is left out of blog lists, home block, sitemap, RSS and llms.txt. Remove the key once approved.
-  (Whether new auto-written articles start as `'indexable': False` is pending Artem's decision — see project doc claude/quality-and-budget-rules.md.)
+  Artem's decision (4 Dec 2026): scheduled blog articles keep publishing indexed right away (1–2 a week is not mass content);
+  use `'indexable': False` for anything else that is generated in bulk or that he asks to hold for review.
 - Thin pages (< ~300 words of useful text, stubs, filter pages) → noindex. Real facts only; author = real person or the organisation. No black-hat.
 - Claude API (shared balance with other projects, $100/month cap): default model Claude Haiku 5.5; Sonnet/Opus only for a few important texts with a hard daily cap in code;
   every scheduled API caller needs a daily call limit in code; no generating "in reserve"; cost estimate + Artem's "yes" before any mass generation;
