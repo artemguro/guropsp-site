@@ -84,7 +84,7 @@ GEO = {
  ),
  'en': dict(
   title='GEO Analysis for iGaming Payments',
-  seo_title='GEO Analysis for Casino Payments: Which Methods a Market Needs | GURO PSP',
+  seo_title='GEO Analysis for Casino Payments: Methods a Market Needs | GURO PSP',
   desc='How to analyse a country before launching casino payments: regulation, methods by region, competitor benchmarking, cashier snapshots and finding providers via redirects.',
   tag='GEO', read='7 min',
   lead='A project’s payment set is defined by the market, not by the provider. A cashier that works in Europe will bring almost no deposits in Canada or Brazil. Here is how to analyse a GEO from a payments perspective and what you should end up with.',
