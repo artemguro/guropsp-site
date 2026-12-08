@@ -6,7 +6,15 @@
   <atom:link href="https://guropsp.com/ru/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи GURO PSP о платежах в iGaming: как повысить проходимость депозитов, настроить роутинг и каскадинг, работать с кодами отказа и провайдерами.</description>
   <language>ru</language>
-  <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Банковские счета и EMI для iGaming: где на самом деле лежат деньги оператора</title>
+    <link>https://guropsp.com/ru/blog/emi-bank-accounts-igaming/</link>
+    <guid isPermaLink="true">https://guropsp.com/ru/blog/emi-bank-accounts-igaming/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Счета</category>
+    <description>Банк или EMI для iGaming-бизнеса: чем отличается защита денег, почему один счёт — единая точка отказа и как это влияет на выплаты игрокам и работу с PSP.</description>
+  </item>
   <item>
     <title>Платежи в Великобритании, Нидерландах и Франции: почему эти рынки сложные</title>
     <link>https://guropsp.com/ru/blog/casino-payments-uk-netherlands-france/</link>

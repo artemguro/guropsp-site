@@ -11,6 +11,7 @@ Pricing: intro call free; consultation EUR 100-150 per hour; initial Tier 1 audi
 - [Routing and cascading](https://guropsp.com/services/routing-cascading/): smart routing, cascades, decline-code handling
 
 ## Articles
+- [Bank and EMI Accounts for iGaming: Where an Operator’s Money Actually Sits](https://guropsp.com/blog/emi-bank-accounts-igaming/): Bank or EMI for an iGaming business: how the money is protected, why a single account is a single point of failure, and what it means for player payouts.
 - [Casino Payments in the UK, Netherlands and France: Why These Markets Are Hard](https://guropsp.com/blog/casino-payments-uk-netherlands-france/): In the UK, the Netherlands and France, payments are part of player protection and licensing. What that means for an operator’s cashier, deposit data and PSPs.
 - [Casino Payments in Australia and New Zealand: Two Different Paths](https://guropsp.com/blog/casino-payments-australia-new-zealand/): Australia is closing off online casino and payments to illegal sites, New Zealand is licensing it. What this means for an operator’s cashier, methods and PSPs.
 - [Casino Payments in Canada: Cards, Interac and the Risks](https://guropsp.com/blog/casino-payments-canada/): How iGaming payments work in Canada: Ontario and Alberta regimes, Interac e-Transfer, credit cards, FINTRAC duties and where operators lose deposits.
@@ -26,6 +27,7 @@ Pricing: intro call free; consultation EUR 100-150 per hour; initial Tier 1 audi
 - [Casino Cashier Audit: 10 Questions Worth Answering Honestly](https://guropsp.com/blog/casino-cashier-audit-checklist/): A short self-check for an iGaming cashier: 10 questions about the player path, methods, providers, cascading and analytics that show whether your cashier is losing deposits.
 
 ## Статьи на русском
+- [Банковские счета и EMI для iGaming: где на самом деле лежат деньги оператора](https://guropsp.com/ru/blog/emi-bank-accounts-igaming/)
 - [Платежи в Великобритании, Нидерландах и Франции: почему эти рынки сложные](https://guropsp.com/ru/blog/casino-payments-uk-netherlands-france/)
 - [Платежи казино в Австралии и Новой Зеландии: два разных пути](https://guropsp.com/ru/blog/casino-payments-australia-new-zealand/)
 - [Платежи казино в Канаде: карты, Interac и риски](https://guropsp.com/ru/blog/casino-payments-canada/)
