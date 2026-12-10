@@ -153,7 +153,7 @@ GEO = {
 }
 
 PSP = {
- 'slug': 'how-to-choose-psp-igaming', 'service': 'payments-audit', 'date': '2026-10-31', 'updated': '2026-11-01',
+ 'slug': 'how-to-choose-psp-igaming', 'service': 'payments-audit', 'date': '2026-10-31', 'updated': '2026-12-10',
  'ru': dict(
   title='Как выбрать PSP для iGaming: что важно понять до подписания',
   seo_title='Как выбрать PSP для iGaming: что важно до подписания | GURO PSP',
@@ -175,6 +175,16 @@ PSP = {
    ('p', 'Какие данные провайдер передаёт при отказе, как работают статусы и колбэки, как он делит первые и повторные депозиты и чего требует от вашего роутинга — от этого зависит, сможете ли вы вообще управлять проходимостью. Ошибка здесь может обернуться не только потерянными депозитами, но и нарушением договора.'),
    ('h2', 'launch', 'Запуск — это тоже часть выбора'),
    ('p', 'Sandbox не равен продакшену, а реальная разница между провайдерами видна только на живом трафике и правильно выбранных сегментах. Без этого вы сравниваете не провайдеров, а их презентации.'),
+   ('h2', 'symptoms', 'Признаки, что с выбором PSP что-то не так'),
+   ('p', 'Проблемы с провайдером редко заявляют о себе прямо. Чаще это медленный дрейф, который легко списать на трафик или рынок:'),
+   ('ul', [
+     '**Проходимость падает на отдельных BIN или банках**, а общая цифра выглядит приемлемо — среднее значение прячет сегмент, который вы теряете.',
+     '**Сеттлмент приходит позже или меньше ожидаемого**, а сверка с вашими данными по транзакциям каждую неделю требует ручной работы.',
+     '**Причины отказов размыты** — «declined» или «error» вместо исходного кода банка-эмитента, — и не отличить отказ эмитента от проблемы на стороне провайдера.',
+     '**Поддержка отвечает днями, а не часами**, а об инцидентах вы узнаёте постфактум, а не от самого провайдера.',
+     '**Любое изменение зависит от провайдера** — новый метод, лимит, правка роутинга — и каждое занимает недели.',
+   ]),
+   ('p', 'У каждого из этих симптомов может быть и другая причина. Поэтому прежде чем добавлять или менять PSP, стоит на реальных данных отделить проблемы провайдера от проблем кассы, роутинга и трафика.'),
    ('p', 'Мы проверяем провайдеров, офферы и договоры со стороны оператора и помогаем выбрать из нескольких вариантов. Начать можно с бесплатного интро-звонка.'),
    ('p', DISCLAIMER['ru']),
   ],
@@ -185,8 +195,8 @@ PSP = {
  ),
  'en': dict(
   title='How to Choose a PSP for iGaming: What to Understand Before Signing',
-  seo_title='Choosing a PSP for iGaming: What Matters Before Signing | GURO PSP',
-  desc='Why choosing the wrong payment provider for a casino is expensive: PSP types, hidden costs, the contract, technical details and why you shouldn’t compare on rates.',
+  seo_title='How to Choose a PSP for iGaming: What to Check First | GURO PSP',
+  desc='How to choose a PSP for iGaming: acquirer vs aggregator, the real cost of a deposit, contract traps, technical details and the signs a provider isn’t working.',
   tag='Providers', read='5 min',
   lead='A wrong PSP choice costs more than it seems during negotiations: lost deposits, frozen reserves, fines without evidence and months of re-integration. Here is where operators most often go wrong and why choosing a provider isn’t a rate comparison.',
   body=[
@@ -204,6 +214,16 @@ PSP = {
    ('p', 'What data the provider returns on a decline, how statuses and callbacks work, how it separates first and repeat deposits and what it requires from your routing — this determines whether you can manage approval rates at all. A mistake here can mean not only lost deposits but a breach of contract.'),
    ('h2', 'launch', 'Launch is part of the choice too'),
    ('p', 'A sandbox isn’t production, and the real difference between providers only shows on live traffic and correctly chosen segments. Without that you’re comparing decks, not providers.'),
+   ('h2', 'symptoms', 'Signs the PSP choice isn’t working'),
+   ('p', 'Problems with a provider rarely announce themselves. More often they show up as a slow drift that is easy to blame on traffic or the market:'),
+   ('ul', [
+     '**Approval rate drops on specific BINs or banks** while the overall number still looks acceptable — the average hides the segment you are losing.',
+     '**Settlements arrive later or smaller than expected**, and reconciling them against your own transaction data takes manual work every week.',
+     '**Decline reasons are vague** — “declined” or “error” instead of the original issuer code — so you can’t tell an issuer refusal from a provider-side problem.',
+     '**Support answers in days, not hours**, and you learn about incidents after the fact rather than from the provider.',
+     '**Every change depends on the provider** — a new method, a limit, a routing tweak — and each one takes weeks.',
+   ]),
+   ('p', 'Each of these can have another cause. That is why, before adding or replacing a PSP, it’s worth separating provider issues from cashier, routing and traffic issues on real data.'),
    ('p', 'We review providers, offers and contracts from the operator’s side and help you choose between several options. You can start with a free intro call.'),
    ('p', DISCLAIMER['en']),
   ],
@@ -545,8 +565,8 @@ ORCHESTRATOR = {
  ),
  'en': dict(
   title='Payment Orchestrator vs In-House Gateway: What Really Differs',
-  seo_title='Payment Orchestrator vs In-House Gateway for iGaming | GURO PSP',
-  desc='Orchestrator or your own payment gateway for a casino: what really differs, what each costs and which early decisions become very expensive to change later.',
+  seo_title='Outsourced Orchestrator vs In-House Gateway in iGaming | GURO PSP',
+  desc='Outsourced payment orchestration or an in-house gateway for a casino: what really differs, what each costs and which early decisions are expensive to change.',
   tag='Infrastructure', read='5 min',
   lead='“Orchestrator or our own gateway?” is usually discussed like choosing a vendor. In reality it decides who controls your deposits, your data and your payment costs for years. Here is what really differs and where operators most often go wrong.',
   body=[

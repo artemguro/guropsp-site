@@ -6,7 +6,7 @@
   <atom:link href="https://guropsp.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>GURO PSP articles on iGaming payments: how to improve deposit approval rates, set up routing and cascading, handle decline codes and manage providers.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0000</lastBuildDate>
   <item>
     <title>Bank and EMI Accounts for iGaming: Where an Operator’s Money Actually Sits</title>
     <link>https://guropsp.com/blog/emi-bank-accounts-igaming/</link>
@@ -69,7 +69,7 @@
     <guid isPermaLink="true">https://guropsp.com/blog/payment-orchestrator-vs-in-house-gateway/</guid>
     <pubDate>Wed, 04 Nov 2026 08:00:00 +0000</pubDate>
     <category>Infrastructure</category>
-    <description>Orchestrator or your own payment gateway for a casino: what really differs, what each costs and which early decisions become very expensive to change later.</description>
+    <description>Outsourced payment orchestration or an in-house gateway for a casino: what really differs, what each costs and which early decisions are expensive to change.</description>
   </item>
   <item>
     <title>GEO Analysis for iGaming Payments</title>
@@ -85,7 +85,7 @@
     <guid isPermaLink="true">https://guropsp.com/blog/how-to-choose-psp-igaming/</guid>
     <pubDate>Sat, 31 Oct 2026 08:00:00 +0000</pubDate>
     <category>Providers</category>
-    <description>Why choosing the wrong payment provider for a casino is expensive: PSP types, hidden costs, the contract, technical details and why you shouldn’t compare on rates.</description>
+    <description>How to choose a PSP for iGaming: acquirer vs aggregator, the real cost of a deposit, contract traps, technical details and the signs a provider isn’t working.</description>
   </item>
   <item>
     <title>What Is Smart Payment Routing</title>
