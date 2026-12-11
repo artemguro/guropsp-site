@@ -6,7 +6,15 @@
   <atom:link href="https://guropsp.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>GURO PSP articles on iGaming payments: how to improve deposit approval rates, set up routing and cascading, handle decline codes and manage providers.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack</title>
+    <link>https://guropsp.com/blog/psp-redundancy-igaming/</link>
+    <guid isPermaLink="true">https://guropsp.com/blog/psp-redundancy-igaming/</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Infrastructure</category>
+    <description>Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.</description>
+  </item>
   <item>
     <title>Bank and EMI Accounts for iGaming: Where an Operator’s Money Actually Sits</title>
     <link>https://guropsp.com/blog/emi-bank-accounts-igaming/</link>

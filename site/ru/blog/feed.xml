@@ -6,7 +6,15 @@
   <atom:link href="https://guropsp.com/ru/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи GURO PSP о платежах в iGaming: как повысить проходимость депозитов, настроить роутинг и каскадинг, работать с кодами отказа и провайдерами.</description>
   <language>ru</language>
-  <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Резервирование PSP в iGaming: скрытые единые точки отказа в платёжном стеке</title>
+    <link>https://guropsp.com/ru/blog/psp-redundancy-igaming/</link>
+    <guid isPermaLink="true">https://guropsp.com/ru/blog/psp-redundancy-igaming/</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Инфраструктура</category>
+    <description>Почему три PSP в кассе — ещё не резерв: общий эквайер, оркестратор, 3DS, облако и один метод на ГЕО. Что ломается при сбое и почему этого не видно заранее.</description>
+  </item>
   <item>
     <title>Банковские счета и EMI для iGaming: где на самом деле лежат деньги оператора</title>
     <link>https://guropsp.com/ru/blog/emi-bank-accounts-igaming/</link>

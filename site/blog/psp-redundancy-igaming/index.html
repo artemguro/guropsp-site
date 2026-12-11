@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-tg-msg="Hi! I’d like to discuss our payment setup (via GuroPSP.com)" data-tg-ref=". Referred by: " data-tg-user="GuroArtem" data-tg-bot="GuroPSPbot" data-tg-src="blog-psp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PSP Redundancy in iGaming: Hidden Single Points of Failure | GURO PSP</title>
+<meta name="description" content="Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack">
+<meta property="og:description" content="Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GURO PSP">
+<meta property="og:url" content="https://guropsp.com/blog/psp-redundancy-igaming/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://guropsp.com/og/psp-redundancy-igaming-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack">
+<meta name="twitter:description" content="Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.">
+<meta name="twitter:image" content="https://guropsp.com/og/psp-redundancy-igaming-en.jpg">
+<meta name="theme-color" content="#070809">
+<meta property="article:published_time" content="2026-12-11T08:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-11T08:00:00+00:00">
+<meta property="article:section" content="Infrastructure">
+<link rel="canonical" href="https://guropsp.com/blog/psp-redundancy-igaming/">
+<link rel="alternate" hreflang="en" href="https://guropsp.com/blog/psp-redundancy-igaming/">
+<link rel="alternate" hreflang="ru" href="https://guropsp.com/ru/blog/psp-redundancy-igaming/">
+<link rel="alternate" hreflang="x-default" href="https://guropsp.com/blog/psp-redundancy-igaming/">
+<link rel="alternate" type="application/rss+xml" title="GURO PSP blog (RSS)" href="https://guropsp.com/blog/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=08dcaa05">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://guropsp.com/#org", "name": "GURO PSP", "url": "https://guropsp.com/", "logo": {"@type": "ImageObject", "url": "https://guropsp.com/icon-512.png", "width": 512, "height": 512}}, {"@type": "BlogPosting", "@id": "https://guropsp.com/blog/psp-redundancy-igaming/#article", "headline": "PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack", "description": "Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.", "inLanguage": "en", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://guropsp.com/blog/psp-redundancy-igaming/", "url": "https://guropsp.com/blog/psp-redundancy-igaming/", "image": {"@type": "ImageObject", "url": "https://guropsp.com/og/psp-redundancy-igaming-en.jpg", "width": 1200, "height": 630}, "author": {"@id": "https://guropsp.com/#org"}, "publisher": {"@id": "https://guropsp.com/#org"}, "wordCount": 821, "articleSection": "Infrastructure", "isPartOf": {"@id": "https://guropsp.com/blog/#blog"}, "about": {"@id": "https://guropsp.com/services/payments-audit/#service"}}, {"@type": "BreadcrumbList", "@id": "https://guropsp.com/blog/psp-redundancy-igaming/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GURO PSP", "item": "https://guropsp.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://guropsp.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack", "item": "https://guropsp.com/blog/psp-redundancy-igaming/"}]}, {"@type": "FAQPage", "@id": "https://guropsp.com/blog/psp-redundancy-igaming/#faq", "mainEntity": [{"@type": "Question", "name": "Is connecting a second PSP enough for redundancy?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. If the second provider works through the same acquirer, gateway or 3DS server, both fail when that link fails. What matters is independent routes, not the number of contracts."}}, {"@type": "Question", "name": "Why might a backup provider not help on the day of an outage?", "acceptedAnswer": {"@type": "Answer", "text": "If it carried no traffic before, it may lack the limits, and a sudden jump in volume raises questions at its risk team. Its approval rate on your players is also unknown in advance."}}]}]}</script>
+<script>
+document.documentElement.classList.add('js');
+(function(){try{var r=new URLSearchParams(location.search).get('ref');if(r){r=r.replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);var o=localStorage.getItem('guro_ref'),t=+localStorage.getItem('guro_ref_t')||0;if(r&&(!o||Date.now()-t>7776000000)){localStorage.setItem('guro_ref',r);localStorage.setItem('guro_ref_t',String(Date.now()));}}}catch(e){}
+try{var L=localStorage.getItem('guro_lang');var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).join(',').toLowerCase();if(L==='ru'||(!L&&/(^|,)(ru|uk|be|kk)\b/.test(ls))){location.replace('/ru/blog/psp-redundancy-igaming/'+location.search+location.hash);}}catch(e){}})();
+</script>
+</head>
+<body class="page-svc">
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-in"><span class="curtain-mark"><i></i></span><span class="curtain-word">GURO <b>PSP</b></span><span class="curtain-bar"><i></i></span></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>
+
+<header class="nav" id="nav">
+  <div class="nav-pill">
+    <a href="/" class="logo" aria-label="GURO PSP — home"><span class="logo-mark"><i></i></span>GURO<b>&nbsp;PSP</b></a>
+    <nav class="links" id="links" aria-label="Site sections"><a href="/#services">Services</a><a href="/services/payments-audit/">Payments audit</a><a href="/services/routing-cascading/">Routing and cascading</a><a href="/blog/" aria-current="page">Blog</a><a href="/ecosystem/">Ecosystem</a></nav>
+    <div class="nav-r">
+      <a href="https://guropsp.com/ru/blog/psp-redundancy-igaming/" class="lang" data-set="ru" hreflang="ru" lang="ru" aria-label="RU — Русская версия" data-cursor="RU">RU</a>
+      <a href="https://t.me/GuroArtem" class="btn btn-sm magnetic" data-tg data-cursor="Telegram" target="_blank" rel="noopener"><span>Message us on Telegram</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links" data-open="Open menu" data-close="Close menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="art">
+<header class="art-hero">
+  <div class="wrap art-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" data-intro><a href="/">GURO PSP</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Infrastructure</span></nav>
+    <p class="art-meta" data-intro><span class="art-tag">Infrastructure</span><time datetime="2026-12-11">11 December 2026</time><span>5 min</span></p>
+    <h1 class="display art-title" data-intro>PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack</h1>
+    <p class="lead art-lead" data-intro>Ask an operator about payment redundancy and the answer is often “We have three providers connected.” On a diagram that looks safe. In practice, different logos often sit on top of shared components — and on the day of an outage it turns out there was no backup path. Here is where single points of failure hide and why they stay invisible while everything works.</p>
+  </div>
+</header>
+<div class="wrap art-grid">
+  <aside class="art-toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#illusion">Several PSPs are not several routes</a></li><li><a href="#where">Where the shared point usually hides</a></li><li><a href="#real">This is not a theoretical risk</a></li><li><a href="#partial">A partial failure is worse than a full one</a></li><li><a href="#cost">Why you can’t just “add” a backup</a></li><li><a href="#symptoms">Signs of a hidden single point of failure</a></li><li><a href="#parts">What the job involves</a></li></ol></aside>
+  <div class="prose">
+<h2 id="illusion">Several PSPs are not several routes</h2>
+<p>A backup only makes sense if it doesn’t depend on whatever just broke in the primary path. Contracts with three PSPs give you three commercial relationships, not necessarily three independent technical routes. A payment travels a chain: cashier, gateway or orchestrator, PSP, 3-D Secure service, acquirer, card scheme, issuing bank. If two “different” providers meet at the same point in that chain, both fail when it fails.</p>
+<p>This is especially common in high-risk verticals. The number of acquirers willing to serve gambling in a given jurisdiction is limited, so several aggregator PSPs may well be processing through the same bank. The operator may not know it: the contract and the dashboard show the PSP’s name, not the acquirer’s.</p>
+<h2 id="where">Where the shared point usually hides</h2>
+<div class="codes-wrap art-table"><table class="codes"><thead><tr><th>Layer</th><th>What is often shared</th><th>What happens when it fails</th></tr></thead><tbody><tr><td><code>Acquirer</code></td><td>One bank behind several PSPs</td><td>The cascade goes to a “different” provider and gets the same decline</td></tr><tr><td><code>Orchestrator or own gateway</code></td><td>All traffic passes one layer</td><td>The cashier stops while every PSP is up</td></tr><tr><td><code>3-D Secure</code></td><td>One 3DS server behind several routes</td><td>Authenticated card payments fail everywhere</td></tr><tr><td><code>Cloud, DNS, CDN</code></td><td>The same region or vendor for you and your PSPs</td><td>Several links fail at once, with no contract connecting them</td></tr><tr><td><code>Method in a GEO</code></td><td>One local method with no alternative</td><td>The market is effectively closed to deposits</td></tr><tr><td><code>Settlement account</code></td><td>Every PSP pays into one account</td><td>Deposits keep coming, player payouts stop</td></tr></tbody></table></div>
+<h2 id="real">This is not a theoretical risk</h2>
+<p>On 1 June 2018 Visa Europe had a partial failure of its authorisation system that lasted just over ten hours. As Visa explained to UK lawmakers, a component in its primary data centre failed and the secondary data centre did not take over properly; in the UK alone, according to the company, about 2.4 million transactions failed. The Bank of England later directed Visa Europe to implement the recommendations of an independent review.</p>
+<p>On 20 October 2025, DNS problems in the AWS US-EAST-1 region disrupted a long list of services for several hours, financial ones included — Robinhood and Coinbase were among those reported as affected. None of these events has anything to do with the quality of an operator’s product, but a player only sees one thing: the deposit didn’t go through.</p>
+<p>In the EU, the Digital Operational Resilience Act (DORA) has applied since 17 January 2025 and makes third-party ICT risk part of regulation for financial entities. That is a useful reference point for operators: providers have to think about their own dependencies too, but nobody will do it for your cashier as a whole.</p>
+<aside class="art-cta" data-reveal><span class="rel-k">Related service</span><strong>Payments audit</strong><p>Payments audit for iGaming operators: cashier, methods by geo, gateway, routing, cascading and providers. We find where deposits are lost. Tier 1, from €600.</p><a class="btn btn-sm btn-ghost magnetic" href="/services/payments-audit/" data-cursor="Read"><span>Learn about the service</span></a></aside>
+<h2 id="partial">A partial failure is worse than a full one</h2>
+<p>A full outage is noticed at once. Degradation is far more common: some requests time out, responses arrive late, declines rise for one issuer or BIN range. In that moment a cascade can send retries straight back to where the problem is, and repeated attempts at the same issuer can themselves make it treat your transactions more harshly. A timeout with no response is risky for another reason: the payment status is unknown, so a retry can end in a double charge — and that means support tickets and chargebacks.</p>
+<h2 id="cost">Why you can’t just “add” a backup</h2>
+<p>A backup provider that carries no traffic is rarely ready to take it on the day of an outage. It has its own limits, reserves and underwriting rules, and a sudden spike from a new merchant looks suspicious to its risk team. Nobody has checked its approval rate on your players. Real redundancy therefore means steady traffic allocation, separate agreements and monitoring — in other words, cost. The goal is not to duplicate everything but to know which failures are critical for you and what it costs to cover them.</p>
+<h2 id="symptoms">Signs of a hidden single point of failure</h2>
+<ul><li><strong>Nobody can name the acquirer</strong> behind each connected PSP.</li><li><strong>The backup provider</strong> gets a token share of traffic, or none at all.</li><li><strong>A key GEO</strong> runs on one method or one card route.</li><li><strong>An orchestrator outage</strong> has never been walked through — what does the cashier do if it is down?</li><li><strong>After incidents</strong>, the cause is recorded as “the provider had issues”, with no look at the chain.</li></ul>
+<h2 id="parts">What the job involves</h2>
+<p>Judging real resilience means breaking the payment path into its links for each GEO and method, finding out who sits behind them, and matching that against volumes, contracts, routing and monitoring. We do this from the operator side as part of a payments audit — together with alerting, which we cover in a separate article, and the account structure.</p>
+<p>We don’t sell PSPs or orchestrators and take no commissions from providers — the choice stays with you.</p>
+    <section class="art-faq" aria-labelledby="faq-h"><h2 id="faq-h">In short</h2><div class="faq-list"><details class="qa"><summary><h3>Is connecting a second PSP enough for redundancy?</h3><i aria-hidden="true"></i></summary><div class="qa-a"><p>Not always. If the second provider works through the same acquirer, gateway or 3DS server, both fail when that link fails. What matters is independent routes, not the number of contracts.</p></div></details><details class="qa"><summary><h3>Why might a backup provider not help on the day of an outage?</h3><i aria-hidden="true"></i></summary><div class="qa-a"><p>If it carried no traffic before, it may lack the limits, and a sudden jump in volume raises questions at its risk team. Its approval rate on your players is also unknown in advance.</p></div></details></div></section>
+    <p class="art-upd">Published: <time datetime="2026-12-11">11 December 2026</time> · Updated: <time datetime="2026-12-11">11 December 2026</time> · GURO PSP</p>
+  </div>
+</div>
+</article>
+
+<section class="sec sec-line">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display" data-words>More on this topic</h2><p class="sub" data-reveal><a class="svc-link" href="/blog/">All articles<span aria-hidden="true">→</span></a></p></div>
+    <div class="rels"><a class="rel post tilt" href="/blog/igaming-geo-payment-analysis/" data-reveal data-cursor="Read"><span class="rel-k">GEO · <time datetime="2026-10-31">31 October 2026</time> · 7 min</span><strong>GEO Analysis for iGaming Payments</strong><p>How to analyse a country before launching casino payments: regulation, methods by region, competitor benchmarking, cashier snapshots and finding providers via redirects.</p><span class="rel-arrow" aria-hidden="true">→</span></a><a class="rel post tilt" href="/blog/how-to-choose-psp-igaming/" data-reveal data-cursor="Read"><span class="rel-k">Providers · <time datetime="2026-10-31">31 October 2026</time> · 5 min</span><strong>How to Choose a PSP for iGaming: What to Understand Before Signing</strong><p>How to choose a PSP for iGaming: acquirer vs aggregator, the real cost of a deposit, contract traps, technical details and the signs a provider isn’t working.</p><span class="rel-arrow" aria-hidden="true">→</span></a><a class="rel post tilt" href="/blog/improve-deposit-approval-rate/" data-reveal data-cursor="Read"><span class="rel-k">Approval rate · <time datetime="2026-10-31">31 October 2026</time> · 5 min</span><strong>Deposit Approval Rates in iGaming: Where the Money Is Really Lost</strong><p>Why deposit approval rates in iGaming are almost always lower than they could be, where money is lost — from the cashier to the issuing bank — and why it’s hard to fix piecemeal.</p><span class="rel-arrow" aria-hidden="true">→</span></a><a class="rel tilt" href="/services/payments-audit/" data-reveal data-cursor="Read"><span class="rel-k">Related service</span><strong>Payments audit</strong><p>Payments audit for iGaming operators: cashier, methods by geo, gateway, routing, cascading and providers. We find where deposits are lost. Tier 1, from €600.</p><span class="rel-arrow" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="cta-sec" id="contact">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="wrap cta">
+    <h2 class="display cta-title" data-words>Tell us about your payment setup</h2>
+    <p class="sub" data-reveal>Gateway, cashier, geos and main issues. We’ll tell you where to start and estimate the scope.</p>
+    <div data-reveal><a href="https://t.me/GuroArtem" class="btn btn-xl magnetic" data-tg data-cursor="Telegram" target="_blank" rel="noopener"><span>Message us on Telegram</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="yr">2026</span> GURO PSP. Payments audit, routing, analytics</span>
+    <nav class="foot-links" aria-label="Services"><a href="/services/payments-audit/">Payments audit</a><a href="/services/routing-cascading/">Routing and cascading</a><a href="/blog/">Blog</a><a href="/ecosystem/">Ecosystem</a><a href="/">GuroPSP.com</a></nav>
+  </div>
+</footer>
+
+<script src="/assets/gsap.min.js?v=08dcaa05" defer></script>
+<script src="/assets/ScrollTrigger.min.js?v=08dcaa05" defer></script>
+<script src="/assets/site.js?v=08dcaa05" defer></script>
+</body>
+</html>

@@ -52,7 +52,7 @@ run `python3 build.py`, commit both `src/` and `site/`, push to `main`. That's t
 
 ## Content plan (next topics, in order — skip ones already in `ARTICLES`)
 Already covered: approval rate, decline codes, cashier self-check, GEO analysis, PSP selection, smart routing (BIN, sticky, cascades).
-Plan items 1–8 below are all published (item 8, EMI and bank accounts, on 8 Dec 2026). Item 9 is next; after it, pick a new distinct topic and add it here.
+Plan items 1–9 below are all published (item 9, PSP redundancy, on 11 Dec 2026). Item 10 is next; after it, pick a new distinct topic and add it here.
 (Cashier self-check and smart routing were expanded to 500+ words on 4 Dec 2026 at Artem's request.)
 1. Payment orchestrator vs in-house gateway: what really differs (payments-audit)
 2. Payment metrics: approval rate vs player conversion vs cost per successful deposit — why teams measure the wrong thing (payments-audit)
@@ -65,6 +65,9 @@ Plan items 1–8 below are all published (item 8, EMI and bank accounts, on 8 De
 9. PSP redundancy in iGaming: hidden single points of failure in the payment stack (shared acquirer behind "different" PSPs,
    orchestrator or gateway outage, one method per GEO) — what breaks and why, no failover recipe (payments-audit).
    Added 10 Dec 2026 from Search Console queries "psp redundancy igaming", "payment orchestration for igaming".
+10. Player withdrawals as part of payments: why slow, failed or unclear payouts cost repeat deposits and trust — pending times,
+   closed-loop/return-to-source expectations, payout method coverage per GEO, communication — what matters and why, no process recipe
+   (payments-audit). Needs fresh web research for any regulator rules on withdrawal times. Added 11 Dec 2026.
 
 ## Deploy log
 - Every notable deploy: back up first (push a `backup/<date>-<what>` branch at the current commit; tag pushes are blocked), then add a row to `DEPLOY_LOG.md`.
