@@ -68,6 +68,14 @@ Plan items 1–9 below are all published (item 9, PSP redundancy, on 11 Dec 2026
 10. Player withdrawals as part of payments: why slow, failed or unclear payouts cost repeat deposits and trust — pending times,
    closed-loop/return-to-source expectations, payout method coverage per GEO, communication — what matters and why, no process recipe
    (payments-audit). Needs fresh web research for any regulator rules on withdrawal times. Added 11 Dec 2026.
+11. PSP contracts: where operators lose money — fines at the provider's discretion, open-ended reserves, payout freezes,
+   undocumented deductions, unilateral changes — what to look for and why it matters, no clause templates (payments-audit;
+   matches the PSP contracts service). Added 15 Dec 2026.
+12. Chargebacks and card-scheme monitoring programs: why dispute ratios matter for an iGaming merchant account and what a breach costs —
+   needs fresh web research on current Visa/Mastercard program names and thresholds; no evasion advice (payments-audit). Added 15 Dec 2026.
+13. 3DS and SCA friction at the casino cashier: where players drop during authentication and why it differs by issuer and provider —
+   needs fresh web research on current PSD2/SCA rules; no exemption-abuse advice (payments-audit). Added 15 Dec 2026.
+Publishing pace stays at 2 articles a week (Tue, Fri) — reviewed 15 Dec 2026; raising it conflicts with the quality rules.
 
 ## Deploy log
 - Every notable deploy: back up first (push a `backup/<date>-<what>` branch at the current commit; tag pushes are blocked), then add a row to `DEPLOY_LOG.md`.
