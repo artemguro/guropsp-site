@@ -75,6 +75,10 @@ Plan items 1–10 below are all published (item 10, player withdrawals, on 15 De
    needs fresh web research on current Visa/Mastercard program names and thresholds; no evasion advice (payments-audit). Added 15 Dec 2026.
 13. 3DS and SCA friction at the casino cashier: where players drop during authentication and why it differs by issuer and provider —
    needs fresh web research on current PSD2/SCA rules; no exemption-abuse advice (payments-audit). Added 15 Dec 2026.
+14. PSP integration in iGaming: what a new PSP connection really involves and why launches slip — hosted page vs API,
+   callbacks/webhooks and status mismatches, payouts, per-method testing, reconciliation, monitoring from day one — what matters
+   and why, no integration checklist (payments-audit). Added 17 Dec 2026 from Search Console queries "igaming psp integration",
+   "psp integration casino" (no matching page; must not duplicate PSP selection or orchestrator articles).
 Publishing pace stays at 2 articles a week (Tue, Fri) — reviewed 15 Dec 2026; raising it conflicts with the quality rules.
 
 ## Deploy log

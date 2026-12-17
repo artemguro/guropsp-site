@@ -112,7 +112,10 @@ def render_article(a, lang, D, ver):
     redirect = redirect_js('/ru/blog/' + a['slug'] + '/') if lang == 'en' else ''
     toc = ''.join(f'<li><a href="#{b[1]}">{e(b[2])}</a></li>' for b in C['body'] if b[0] == 'h2')
     faq = ''.join(f'<details class="qa"><summary><h3>{e(q)}</h3><i aria-hidden="true"></i></summary><div class="qa-a"><p>{e(ans)}</p></div></details>' for q, ans in C['faq'])
-    others = sorted([x for x in ARTICLES if x is not a], key=lambda x: x['service'] != a['service'])[:3]
+    # optional hand-picked 'related' slugs come first, then same-service articles
+    pinned = [x for s in a.get('related', []) for x in ARTICLES if x['slug'] == s and x is not a and x.get('indexable', True)]
+    others = pinned + [x for x in sorted([x for x in ARTICLES if x is not a], key=lambda x: x['service'] != a['service']) if x not in pinned]
+    others = others[:3]
     rel = ''.join(card(x, lang, U) for x in others)
     svc = svc_by_slug(a['service'])
     rel += (f'<a class="rel tilt" href="{home}services/{svc["slug"]}/" data-reveal data-cursor="{e(U["read"])}"><span class="rel-k">{e(U["related"])}</span>'

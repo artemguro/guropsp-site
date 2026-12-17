@@ -153,7 +153,7 @@ GEO = {
 }
 
 PSP = {
- 'slug': 'how-to-choose-psp-igaming', 'service': 'payments-audit', 'date': '2026-10-31', 'updated': '2026-12-10',
+ 'slug': 'how-to-choose-psp-igaming', 'related': ['payment-orchestrator-vs-in-house-gateway'], 'service': 'payments-audit', 'date': '2026-10-31', 'updated': '2026-12-10',
  'ru': dict(
   title='Как выбрать PSP для iGaming: что важно понять до подписания',
   seo_title='Как выбрать PSP для iGaming: что важно до подписания | GURO PSP',
@@ -448,8 +448,8 @@ CHECKLIST = {
  'slug': 'casino-cashier-audit-checklist', 'service': 'payments-audit', 'date': '2026-10-31', 'updated': '2026-12-04',
  'ru': dict(
   title='Аудит кассы казино: 10 вопросов, на которые стоит ответить честно',
-  seo_title='Аудит кассы казино: 10 вопросов для самопроверки | GURO PSP',
-  desc='Короткая самопроверка кассы iGaming-проекта: 10 вопросов о пути игрока, методах, провайдерах, каскаде и аналитике, которые показывают, теряет ли касса депозиты.',
+  seo_title='Аудит казино: касса и платежи — 10 вопросов для самопроверки | GURO PSP',
+  desc='Аудит казино со стороны платежей: 10 вопросов о кассе, методах по гео, провайдерах, каскаде и аналитике. Быстрая самопроверка — теряет ли касса депозиты.',
   tag='Аудит', read='5 мин',
   lead='Касса может выглядеть нормально и при этом терять заметную часть депозитов. Ответьте на десять вопросов ниже. Если хотя бы на три из них ответ «нет» или «не знаю», касса почти наверняка теряет деньги.',
   body=[
@@ -1265,7 +1265,7 @@ EMI_BANKS = {
 }
 
 REDUNDANCY = {
- 'slug': 'psp-redundancy-igaming', 'service': 'payments-audit', 'date': '2026-12-11', 'updated': '2026-12-11',
+ 'slug': 'psp-redundancy-igaming', 'related': ['payment-orchestrator-vs-in-house-gateway'], 'service': 'payments-audit', 'date': '2026-12-11', 'updated': '2026-12-11',
  'ru': dict(
   title='Резервирование PSP в iGaming: скрытые единые точки отказа в платёжном стеке',
   seo_title='Резервирование PSP в iGaming: скрытые точки отказа | GURO PSP',
