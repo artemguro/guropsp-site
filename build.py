@@ -172,7 +172,7 @@ EN = dict(
  svc_type='Payments consulting for iGaming',
 )
 
-RAW = {'lang_redirect', 'base', 'canonical', 'lang_href', 'jsonld', 'ver', 'u_audit', 'u_routing', 'u_blog', 'u_eco', 'latest'}
+RAW = {'lang_redirect', 'base', 'canonical', 'lang_href', 'jsonld', 'ver', 'u_audit', 'u_routing', 'u_blog', 'u_eco', 'latest', 'u_about', 'u_legal'}
 import sys; sys.path.insert(0, ROOT + '/src')
 import services as SV
 from services_content import AUDIT, ROUTING
@@ -181,6 +181,8 @@ for D in (RU, EN):
     D['u_audit'] = pre + 'services/payments-audit/'; D['u_routing'] = pre + 'services/routing-cascading/'
     D['u_blog'] = pre + 'blog/'; D['l_blog'] = 'Блог' if D is RU else 'Blog'
     D['u_eco'] = pre + 'ecosystem/'; D['l_eco'] = 'Экосистема' if D is RU else 'Ecosystem'
+    D['u_about'] = pre + 'about/'; D['l_about'] = 'О нас' if D is RU else 'About'
+    D['u_legal'] = pre + 'legal/'; D['l_legal'] = 'Конфиденциальность' if D is RU else 'Privacy'
     D['l_audit'] = AUDIT[D['lang']]['crumb']; D['l_routing'] = ROUTING[D['lang']]['crumb']
 import blog as _BL
 for D in (RU, EN): D['latest'] = _BL.latest_html(D['lang'], D)
@@ -192,7 +194,7 @@ def jsonld(d):
     g = [
         {'@type': 'Organization', '@id': org, 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'url': 'https://guropsp.com/',
          'logo': {'@type': 'ImageObject', 'url': 'https://guropsp.com/icon-512.png', 'width': 512, 'height': 512},
-         'sameAs': ['https://t.me/GuroPSPbot'],
+         'sameAs': ['https://t.me/GuroPSPbot'], 'publishingPrinciples': 'https://guropsp.com/about/#editorial',
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'url': 'https://t.me/GuroPSPbot', 'availableLanguage': ['English', 'Russian']}},
         {'@type': 'WebSite', '@id': site, 'url': 'https://guropsp.com/', 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'publisher': {'@id': org}, 'inLanguage': ['en', 'ru']},
         {'@type': 'WebPage', '@id': d['canonical'] + '#webpage', 'url': d['canonical'], 'name': d['title'], 'description': d['desc'],
@@ -218,7 +220,7 @@ def render(d):
     return out
 
 h = hashlib.sha1()
-for f in sorted(glob.glob(ROOT + '/src/assets/*')) + [ROOT + '/src/template.html', ROOT + '/src/services.py', ROOT + '/src/services_content.py', ROOT + '/src/blog.py', ROOT + '/src/blog_content.py', ROOT + '/src/blog_articles.py', ROOT + '/src/layout.py', ROOT + '/src/ecosystem.py']: h.update(open(f, 'rb').read())
+for f in sorted(glob.glob(ROOT + '/src/assets/*')) + [ROOT + '/src/template.html', ROOT + '/src/services.py', ROOT + '/src/services_content.py', ROOT + '/src/blog.py', ROOT + '/src/blog_content.py', ROOT + '/src/blog_articles.py', ROOT + '/src/layout.py', ROOT + '/src/ecosystem.py', ROOT + '/src/trust.py']: h.update(open(f, 'rb').read())
 VER = h.hexdigest()[:8]
 assert set(RU) == set(EN), set(RU) ^ set(EN)
 for D in (RU, EN): D['ver'] = VER; D['jsonld'] = jsonld(D)
@@ -267,11 +269,29 @@ for D in (EN, RU):
     pre = OUT + ('/ru' if D is RU else '')
     os.makedirs(pre + '/ecosystem', exist_ok=True)
     open(pre + '/ecosystem/index.html', 'w', encoding='utf-8').write(ECO.render(D['lang'], D, VER))
-ECO_URLS = [(ECO.url(l), (ECO.url('en'), ECO.url('ru'))) for l in ('en', 'ru')]
-BLOG_URLS = [(BL.hub_url(l), (BL.hub_url('en'), BL.hub_url('ru'))) for l in ('en', 'ru')]
+import trust as TR
+for D in (EN, RU):
+    pre = OUT + ('/ru' if D is RU else '')
+    for P in TR.PAGES:
+        os.makedirs(pre + '/' + P, exist_ok=True)
+        open(pre + '/' + P + '/index.html', 'w', encoding='utf-8').write(TR.render(P, D['lang'], D, VER))
+# honest lastmod: a page's date moves only when its source changes (git date of the source; today if uncommitted)
+import subprocess
+def src_date(*paths):
+    try:
+        if subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'] + list(paths), cwd=ROOT).returncode != 0: return today
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--'] + list(paths), cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return d or today
+    except Exception:
+        return today
+ECO_URLS = [(ECO.url(l), (ECO.url('en'), ECO.url('ru')), src_date('src/ecosystem.py')) for l in ('en', 'ru')]
+ABOUT_URLS = [(TR.url('about', l), (TR.url('about', 'en'), TR.url('about', 'ru')), TR.UPDATED) for l in ('en', 'ru')]
+_newest = max(A['updated'] for A in BL.ARTICLES)
+BLOG_URLS = [(BL.hub_url(l), (BL.hub_url('en'), BL.hub_url('ru')), _newest) for l in ('en', 'ru')]
 for A in BL.ARTICLES:
     BLOG_URLS += [(BL.art_url(A, l), (BL.art_url(A, 'en'), BL.art_url(A, 'ru')), A['updated']) for l in ('en', 'ru')]
 open(OUT + '/' + INDEXNOW_KEY + '.txt', 'w').write(INDEXNOW_KEY)
+open(OUT + '/security.txt', 'w').write('Contact: https://t.me/GuroArtem\nExpires: 2027-12-18T00:00:00.000Z\nPreferred-Languages: en, ru\nCanonical: https://guropsp.com/.well-known/security.txt\nPolicy: https://guropsp.com/legal/\n')
 # llms.txt: a plain summary for AI search engines and assistants (https://llmstxt.org)
 _l = ['# GURO PSP', '', '> Payments audit and optimisation for iGaming operators: cashier, PSPs, gateway, smart routing and cascading, monitoring and alerts. Independent: we do not sell PSPs or orchestrators.', '',
       'Markets: Tier 1 card traffic (EU, UK, Canada, Australia / New Zealand), Tier 2-3 on request. Contact: https://t.me/GuroPSPbot', '',
@@ -280,17 +300,21 @@ _l = ['# GURO PSP', '', '> Payments audit and optimisation for iGaming operators
       '- [Routing and cascading](https://guropsp.com/services/routing-cascading/): smart routing, cascades, decline-code handling', '', '## Articles']
 _l += [f"- [{A['en']['title']}]({BL.art_url(A, 'en')}): {A['en']['desc']}" for A in sorted(BL.ARTICLES, key=lambda x: x['date'], reverse=True)]
 _l += ['', '## Статьи на русском'] + [f"- [{A['ru']['title']}]({BL.art_url(A, 'ru')})" for A in sorted(BL.ARTICLES, key=lambda x: x['date'], reverse=True)]
-_l += ['', '## Optional', '- [Russian version](https://guropsp.com/ru/)', '- [GURO ecosystem](https://guropsp.com/ecosystem/)', '- [Blog RSS](https://guropsp.com/blog/feed.xml)', '']
+_l += ['', '## Optional', '- [About GURO PSP and editorial policy](https://guropsp.com/about/)', '- [Russian version](https://guropsp.com/ru/)', '- [GURO ecosystem](https://guropsp.com/ecosystem/)', '- [Blog RSS](https://guropsp.com/blog/feed.xml)', '']
 open(OUT + '/llms.txt', 'w', encoding='utf-8').write('\n'.join(_l))
 open(OUT + '/404.html', 'w', encoding='utf-8').write(open(ROOT + '/src/404.html', encoding='utf-8').read().replace('{{ver}}', VER))
 altx = lambda en, ru: '<xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="ru" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (en, ru, en)
-URLS = [(u, ('https://guropsp.com/', 'https://guropsp.com/ru/')) for u in ['https://guropsp.com/', 'https://guropsp.com/ru/']] + SVC_URLS + ECO_URLS + BLOG_URLS
+_home = max(src_date('src/template.html'), max(A['date'] for A in BL.ARTICLES))
+SVC_URLS = [(x[0], x[1], src_date('src/services.py', 'src/services_content.py')) for x in SVC_URLS]
+URLS = [(u, ('https://guropsp.com/', 'https://guropsp.com/ru/'), _home) for u in ['https://guropsp.com/', 'https://guropsp.com/ru/']] + SVC_URLS + ECO_URLS + ABOUT_URLS + BLOG_URLS
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (x[0], x[2] if len(x) > 2 else today, altx(*x[1])) for x in URLS)
     + '</urlset>\n')
 open(OUT + '/.htaccess', 'w').write('''# GURO PSP
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # security.txt lives at the root (the deploy script never writes into .well-known, used by SSL validation)
+  RewriteRule ^\\.well-known/security\\.txt$ /security.txt [L]
   # one host for search engines: www -> bare domain (301)
   RewriteCond %{HTTP_HOST} ^www\\.guropsp\\.com$ [NC]
   RewriteRule ^ https://guropsp.com%{REQUEST_URI} [R=301,L]
@@ -310,6 +334,9 @@ ErrorDocument 404 /404.html
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 ''')
 # Self-hosted fonts (no third-party request on the critical path). Needs 'woff2' in ALLOWED of the server's
@@ -334,7 +361,14 @@ if SELF_FONTS:
         tags = ''.join('<link rel="preload" href="/fonts/%s-%s-%s-normal.woff2" as="font" type="font/woff2" crossorigin>' % (fam, sub, w) for fam, w in (('unbounded', 600), ('onest', 400)))
         t2 = GF.sub(tags + '<link rel="stylesheet" href="/assets/fonts.css?v=' + VER + '">', t)
         if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
-en_txt = open(OUT + '/index.html', encoding='utf-8').read() + ''.join(open(OUT + '/services/' + P['slug'] + '/index.html', encoding='utf-8').read() for P in SV.PAGES) + open(OUT + '/ecosystem/index.html', encoding='utf-8').read()
+else:
+    # Google Fonts without blocking the first paint (LCP for real users was 7.2 s on 18 Dec 2026)
+    GF1 = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]*)" rel="stylesheet">')
+    for f in glob.glob(OUT + '/**/*.html', recursive=True):
+        t = open(f, encoding='utf-8').read()
+        t2 = GF1.sub(lambda m: '<link rel="preload" as="style" href="%s" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="%s"></noscript>' % (m[1], m[1]), t)
+        if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
+en_txt = open(OUT + '/about/index.html', encoding='utf-8').read() + open(OUT + '/legal/index.html', encoding='utf-8').read() + open(OUT + '/index.html', encoding='utf-8').read() + ''.join(open(OUT + '/services/' + P['slug'] + '/index.html', encoding='utf-8').read() for P in SV.PAGES) + open(OUT + '/ecosystem/index.html', encoding='utf-8').read()
 print('Cyrillic in EN:', sorted(set(re.findall(r'[А-Яа-яЁё]+', en_txt))))
 open(OUT + '/VERSION', 'w').write(VER + '-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M%S') + '\n')
 print('built')

@@ -56,7 +56,7 @@ def svc_by_slug(slug):
 
 
 def org():
-    return {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'GURO PSP', 'url': SITE + '/',
+    return {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'GURO PSP', 'url': SITE + '/', 'publishingPrinciples': SITE + '/about/#editorial',
             'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png', 'width': 512, 'height': 512}}
 
 
@@ -204,6 +204,19 @@ def render_hub(lang, D, ver):
     return chrome_top(lang, D, ver, U['seo_title'], U['desc'], U['h1'], url, hub_url('en'), hub_url('ru'), ld_dump(g), redirect, 'blog', cur='blog') + body + chrome_bottom(lang, D, ver)
 
 
+def og_len(a, lang):
+    f = os.path.join(OG_DIR, f"{a['slug']}-{lang}.jpg")
+    return os.path.getsize(f) if os.path.exists(f) else 0
+
+
+def rss_html(a, lang):
+    """Full article text for feed readers: lead, body and FAQ, links made absolute."""
+    C = a[lang]; U = BLOG_UI[lang]
+    faq = ''.join(f'<h3>{e(q)}</h3><p>{e(x)}</p>' for q, x in C['faq'])
+    h = f'<p><img src="{og_url(a, lang)}" alt="" width="1200" height="630"></p><p><strong>{e(C["lead"])}</strong></p>' + render_body(C['body'], lang, U) + f'<h2>{e(U["faq"])}</h2>' + faq
+    return h.replace('href="/', 'href="' + SITE + '/').replace(']]>', ']]&gt;')
+
+
 def render_rss(lang):
     U = BLOG_UI[lang]
     def rfc(d): return datetime.datetime.fromisoformat(d + 'T08:00:00+00:00').strftime('%a, %d %b %Y %H:%M:%S +0000')
@@ -214,15 +227,18 @@ def render_rss(lang):
     <pubDate>{rfc(a['date'])}</pubDate>
     <category>{e(a[lang]['tag'])}</category>
     <description>{e(a[lang]['desc'])}</description>
+    <enclosure url="{og_url(a, lang)}" type="image/jpeg" length="{og_len(a, lang)}"/>
+    <content:encoded><![CDATA[{rss_html(a, lang)}]]></content:encoded>
   </item>
 ''' for a in sorted(ARTICLES, key=lambda x: x['date'], reverse=True))
     last = max(a['updated'] for a in ARTICLES)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>{e(U['h1'])} — GURO PSP</title>
   <link>{hub_url(lang)}</link>
   <atom:link href="{hub_url(lang)}feed.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <description>{e(U['desc'])}</description>
   <language>{lang}</language>
   <lastBuildDate>{rfc(last)}</lastBuildDate>

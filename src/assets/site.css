@@ -626,3 +626,4 @@ html:not(.js) .scrub .sw{opacity:1}
 .eco-card-ext .eco-card-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .eco-card-ext .eco-card-link:focus-visible{outline:none}
 .eco-card-ext:has(.eco-card-link:focus-visible){outline:2px solid var(--lime,#d9ff3f);outline-offset:3px}
+.art-title{overflow-wrap:break-word;hyphens:auto}

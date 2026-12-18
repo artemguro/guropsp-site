@@ -107,3 +107,16 @@ if ($fresh) {
         logm("indexnow $ep -> HTTP $code for " . count($fresh) . ' urls');
     }
 }
+
+// WebSub: tell the hub that the blog feeds changed, so feed readers and search engines fetch them right away
+if ($fresh) {
+    foreach (['https://guropsp.com/blog/feed.xml', 'https://guropsp.com/ru/blog/feed.xml'] as $feed) {
+        $ch = curl_init('https://pubsubhubbub.appspot.com/');
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query(['hub.mode' => 'publish', 'hub.url' => $feed]),
+                                CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20]);
+        curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        logm("websub $feed -> HTTP $code");   // 204 = accepted
+    }
+}

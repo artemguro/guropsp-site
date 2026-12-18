@@ -5,8 +5,8 @@ SITE = 'https://guropsp.com'
 e = lambda s: H.escape(s, quote=True)
 
 NAV = {
-    'ru': dict(services='Услуги', audit='Аудит платежей', routing='Роутинг и каскадинг', blog='Блог', eco='Экосистема', price='Стоимость', rss='Блог GURO PSP (RSS)'),
-    'en': dict(services='Services', audit='Payments audit', routing='Routing and cascading', blog='Blog', eco='Ecosystem', price='Pricing', rss='GURO PSP blog (RSS)'),
+    'ru': dict(services='Услуги', audit='Аудит платежей', routing='Роутинг и каскадинг', blog='Блог', eco='Экосистема', about='О нас', legal='Конфиденциальность', price='Стоимость', rss='Блог GURO PSP (RSS)'),
+    'en': dict(services='Services', audit='Payments audit', routing='Routing and cascading', blog='Blog', eco='Ecosystem', about='About', legal='Privacy', price='Pricing', rss='GURO PSP blog (RSS)'),
 }
 
 
@@ -110,7 +110,7 @@ def chrome_bottom(lang, D, ver):
 <footer class="foot">
   <div class="wrap foot-in">
     <span>© <span id="yr">2026</span> GURO PSP. {e(D['foot'])}</span>
-    <nav class="foot-links" aria-label="{e(N['services'])}"><a href="{h}services/payments-audit/">{e(N['audit'])}</a><a href="{h}services/routing-cascading/">{e(N['routing'])}</a><a href="{h}blog/">{e(N['blog'])}</a><a href="{h}ecosystem/">{e(N['eco'])}</a><a href="{h}">GuroPSP.com</a></nav>
+    <nav class="foot-links" aria-label="{e(N['services'])}"><a href="{h}services/payments-audit/">{e(N['audit'])}</a><a href="{h}services/routing-cascading/">{e(N['routing'])}</a><a href="{h}blog/">{e(N['blog'])}</a><a href="{h}ecosystem/">{e(N['eco'])}</a><a href="{h}about/">{e(N['about'])}</a><a href="{h}legal/">{e(N['legal'])}</a></nav>
   </div>
 </footer>
 

@@ -145,7 +145,7 @@ def jsonld(lang, C):
     u = url(lang); org = SITE + '/#org'
     items = [(C['p_psp'], SITE + prefix(lang)), (C['p_id'], L_ID), (C['p_pgc'], L_COMMUNITY), (C['p_school'], L_SCHOOL)]
     g = [
-        {'@type': 'Organization', '@id': org, 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'url': SITE + '/',
+        {'@type': 'Organization', '@id': org, 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'url': SITE + '/', 'publishingPrinciples': SITE + '/about/#editorial',
          'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png', 'width': 512, 'height': 512},
          'founder': {'@type': 'Person', 'name': 'Artem Guro', 'sameAs': [L_OWNER]}},
         {'@type': 'WebPage', '@id': u + '#webpage', 'url': u, 'name': C['title'], 'description': C['desc'], 'inLanguage': lang,

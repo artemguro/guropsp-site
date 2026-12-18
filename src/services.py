@@ -25,7 +25,7 @@ def redirect_js(p):
 def jsonld(p, lang, D, C):
     url = page_url(p, lang); home = SITE + prefix(lang); org = SITE + '/#org'
     g = [
-        {'@type': 'Organization', '@id': org, 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'url': SITE + '/',
+        {'@type': 'Organization', '@id': org, 'name': 'GURO PSP', 'alternateName': 'GuroPSP', 'url': SITE + '/', 'publishingPrinciples': SITE + '/about/#editorial',
          'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png', 'width': 512, 'height': 512},
          'sameAs': ['https://t.me/GuroPSPbot']},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': C['title'], 'description': C['desc'], 'inLanguage': lang,
