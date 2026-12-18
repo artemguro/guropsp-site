@@ -103,6 +103,7 @@ Publishing pace stays at 2 articles a week (Tue, Fri) — reviewed 15 Dec 2026; 
 - robots.txt (generated in build.py) names search and AI bots explicitly; `llms.txt` lists EN and RU articles. www → bare domain is a 301 in `.htaccess`.
 - `deploy/pull.php` in this repo is only a COPY of the server script (`/home/igamzpbl/guropsp-deploy/pull.php`, outside the web root) — changing it here does nothing until it is uploaded via cPanel (needs Artem's login).
 - Scheduled tasks: new/updated pages are submitted to Google/Bing/Yandex on Wed and Sat; weekly search summary on Monday.
+  Daily lead check (new leads, untaken > 24h) reported to Artem every day; SPF and DMARC (p=none) exist in DNS, checked 18 Dec 2026.
 - Rules: no mass templated/AI pages; thin or unreviewed pages get `noindex`; real facts only.
 
 ## Quality and budget rules (owner's brief, 4 Dec 2026 — lesson from a sister site demoted by Google for mass AI pages)
