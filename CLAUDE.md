@@ -96,7 +96,7 @@ Publishing pace stays at 2 articles a week (Tue, Fri) — reviewed 15 Dec 2026; 
 - Self-hosted fonts (`src/fonts/`, `SELF_FONTS = True` since 18 Dec 2026; server pull.php accepts woff2).
 
 ## Search engines (set up 3–4 Dec 2026)
-- Google Search Console `sc-domain:guropsp.com`, Bing Webmaster (`https://guropsp.com/`), Yandex Webmaster (`https:guropsp.com:443`, verified by `site/yandex_8a841c9510d8c0d4.html`) — all on Artem's account, used through the built-in browser. Never type passwords.
+- Google Search Console `sc-domain:guropsp.com`, Bing Webmaster (`https://guropsp.com/`; NOT used since 18 Dec 2026, Artem cannot log in; Bing is covered by IndexNow, skip it in reports), Yandex Webmaster (`https:guropsp.com:443`, verified by `site/yandex_8a841c9510d8c0d4.html`) — all on Artem's account, used through the built-in browser. Never type passwords.
 - Sitemap submitted to Google and Bing. Yandex sitemap section was read-only on 3.12 (Yandex outage) — add it when it works.
 - IndexNow: the server deploy script pings new (and, after its server copy is updated, changed-`lastmod`) sitemap URLs; Cloudflare Crawler Hints is ON. Cloudflare AI Crawl Control: nothing blocked; Bot Fight Mode / AI Labyrinth OFF — keep it so.
 - robots.txt (generated in build.py) names search and AI bots explicitly; `llms.txt` lists EN and RU articles. www → bare domain is a 301 in `.htaccess`.
