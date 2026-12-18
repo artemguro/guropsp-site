@@ -82,6 +82,7 @@ Plan items 1–10 below are all published (item 10, player withdrawals, on 15 De
 Publishing pace stays at 2 articles a week (Tue, Fri) — reviewed 15 Dec 2026; raising it conflicts with the quality rules.
 
 ## Deploy log
+- Project passport: the claude.ai Project doc `claude/_ПАСПОРТ_проекта.md` (owner's single overview of the project). If the Project is available, update its date and the affected sections after each deploy or important decision.
 - Every notable deploy: back up first (push a `backup/<date>-<what>` branch at the current commit; tag pushes are blocked), then add a row to `DEPLOY_LOG.md`.
 - Links to other GURO sites: brand-name anchor, plain followed link, one per page where relevant; no footer link farms; never link HighRisk.
 
