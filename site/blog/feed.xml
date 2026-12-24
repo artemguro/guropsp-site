@@ -7,7 +7,7 @@
   <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <description>GURO PSP articles on iGaming payments: how to improve deposit approval rates, set up routing and cascading, handle decline codes and manage providers.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 08:00:00 +0000</lastBuildDate>
   <item>
     <title>PSP Contracts: Where iGaming Operators Lose Money</title>
     <link>https://guropsp.com/blog/psp-contracts-igaming/</link>
@@ -420,7 +420,7 @@
     <guid isPermaLink="true">https://guropsp.com/blog/card-decline-codes-cascading/</guid>
     <pubDate>Sat, 31 Oct 2026 08:00:00 +0000</pubDate>
     <category>Cascading</category>
-    <description>Why uncontrolled cascading of declines hurts an iGaming operator: soft and hard declines, Visa and Mastercard retry rules, and why every project’s cascade matrix is different.</description>
+    <description>How to treat declined casino deposits: soft vs hard declines, Visa and Mastercard retry rules, what the player sees, and why every cascade setup is different.</description>
     <enclosure url="https://guropsp.com/og/card-decline-codes-cascading-en.jpg" type="image/jpeg" length="81874"/>
     <content:encoded><![CDATA[<p><img src="https://guropsp.com/og/card-decline-codes-cascading-en.jpg" alt="" width="1200" height="630"></p><p><strong>Cascading recovers some deposits, but only if you understand why the bank declined. Retrying every decline means card scheme fees and damaged relationships with acquirers. Here is why there are no universal rules.</strong></p><h2 id="soft-hard">Not all declines are equal</h2>
 <p>Declines fall into two broad groups. <strong>Soft</strong> — the bank may approve the payment later or at another acquirer. <strong>Hard</strong> — it won’t approve it under any conditions: for example, the card is lost or stolen. Retrying a hard decline won’t bring a deposit, but it will add pointless attempts on the card.</p>
@@ -431,6 +431,10 @@
 <aside class="art-cta" data-reveal><span class="rel-k">Related service</span><strong>Routing and cascading</strong><p>We set up smart routing and cascading for deposits: rules by geo, BIN and issuing bank, cascading by decline code and after 3DS, sticky routing. Specs for in-house gateways and setup.</p><a class="btn btn-sm btn-ghost magnetic" href="https://guropsp.com/services/routing-cascading/" data-cursor="Read"><span>Learn about the service</span></a></aside>
 <h2 id="3ds">Cascading after 3DS is a separate story</h2>
 <p>If a player has already passed 3DS and the provider declines the payment, a retry at another provider usually means a new authentication window. Some players leave at that point. Whether such a cascade is worth it depends on the amount, the decline code and the player’s history.</p>
+<h2 id="player">What the player sees after a declined deposit</h2>
+<p>For the player, a declined deposit is a dead end unless the cashier explains it. A generic “payment failed” sends some players to support, some to another attempt with the same card and some to a competitor. Yet the decline code already says a lot about what the right next step is — and most cashiers simply throw that information away.</p>
+<p>The message should match the reason without showing the player internal codes. <strong>Insufficient funds</strong> calls for a clear, neutral message and leaves the choice to the player — a different amount, for example — with no “deposit more” pressure and no automatic retries. If the issuer blocks gambling payments, that is the bank’s decision: the cashier should say plainly that the bank declined the payment and must not try to push it through by other routes. Technical errors and timeouts are a different case, where a retry at another provider may be appropriate if the rules allow it.</p>
+<p>Mapping decline reasons to messages and next steps for every provider and method is a job of its own: the same code can mean different things at different acquirers. That is why we review it together with the cascade itself, not separately.</p>
 <h2 id="own">Why every matrix is different</h2>
 <p>A correct cascade matrix isn’t built from a table on the internet but from your own data: which declines, at which providers, for which banks and with what retry results. Two operators in the same geo can have fundamentally different matrices. And it needs regular review — providers and banks change their behaviour.</p>
 <p>If your cascade was set up long ago or “by default”, it is probably losing deposits and creating extra risk at the same time. We review it on your data and build rules for your providers.</p><h2>In short</h2><h3>What is payment cascading?</h3><p>It is re-sending a declined transaction through another provider according to set rules in order to recover the deposit.</p><h3>Can you retry every decline?</h3><p>No. Hard declines must not be retried, and for the rest Visa and Mastercard limit the number of retries. Exceeding the limits leads to fees and fines.</p>]]></content:encoded>

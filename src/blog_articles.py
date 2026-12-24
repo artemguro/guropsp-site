@@ -391,12 +391,12 @@ APPROVAL = {
 }
 
 DECLINES = {
- 'slug': 'card-decline-codes-cascading', 'service': 'routing-cascading', 'date': '2026-10-31', 'updated': '2026-11-01',
+ 'slug': 'card-decline-codes-cascading', 'related': ['improve-deposit-approval-rate'], 'service': 'routing-cascading', 'date': '2026-10-31', 'updated': '2026-12-24',
  'ru': dict(
   title='Коды отказа по картам: почему нельзя повторять всё подряд',
-  seo_title='Коды отказа и каскадинг: почему нельзя повторять всё | GURO PSP',
-  desc='Почему бесконтрольный каскад отказов вредит iGaming-оператору: мягкие и жёсткие отказы, правила повторов Visa и Mastercard и почему матрица каскада у каждого проекта своя.',
-  tag='Каскадинг', read='4 мин',
+  seo_title='Отклонённые депозиты в казино: коды отказа и каскадинг | GURO PSP',
+  desc='Что делать с отклонёнными депозитами в iGaming: мягкие и жёсткие отказы, правила повторов Visa и Mastercard, что видит игрок и почему каскад у каждого свой.',
+  tag='Каскадинг', read='5 мин',
   lead='Каскад спасает часть депозитов, но только если понимать, почему банк отказал. Повторять каждый отказ — значит получать сборы от платёжных систем и портить отношения с эквайерами. Разбираем, почему универсальных правил здесь нет.',
   body=[
    ('h2', 'soft-hard', 'Отказ отказу рознь'),
@@ -408,6 +408,10 @@ DECLINES = {
    ('cta', 'routing-cascading'),
    ('h2', '3ds', 'Отдельная история — каскад после 3DS'),
    ('p', 'Если игрок уже прошёл 3DS, а провайдер отклонил платёж, повтор у другого провайдера обычно означает новое окно подтверждения. Часть игроков на этом уходит. Когда такой каскад оправдан, а когда нет — зависит от суммы, кода отказа и истории игрока.'),
+   ('h2', 'player', 'Что видит игрок после отказа'),
+   ('p', 'Для игрока отклонённый депозит — тупик, если касса ничего не объясняет. Общее «платёж не прошёл» одних отправляет в поддержку, других — к повторной попытке той же картой, третьих — к конкуренту. При этом код отказа уже многое говорит о том, каким должен быть следующий шаг, но большинство касс эту информацию просто выбрасывает.'),
+   ('p', 'Сообщение должно соответствовать причине, не показывая игроку внутренние коды. При **недостатке средств** нужен понятный нейтральный текст и выбор за самим игроком — например, другая сумма, — без давления «пополните больше» и без автоматических повторов. Если банк блокирует платежи в азартные игры, это его решение: касса должна честно сказать, что платёж отклонил банк, и не пытаться провести его обходными путями. Технические ошибки и таймауты — совсем другой случай, где повтор у другого провайдера может быть уместен, если правила это позволяют.'),
+   ('p', 'Связать причины отказов с сообщениями и следующими шагами для каждого провайдера и метода — отдельная работа: один и тот же код у разных эквайеров может значить разное. Поэтому мы смотрим на это вместе с самим каскадом, а не отдельно.'),
    ('h2', 'own', 'Почему матрица у каждого своя'),
    ('p', 'Правильная матрица каскада строится не из таблицы в интернете, а из ваших данных: какие отказы, у каких провайдеров, по каким банкам и с каким результатом повторов. У двух операторов на одном гео она может отличаться принципиально. И её нужно регулярно пересматривать — провайдеры и банки меняют поведение.'),
    ('p', 'Если каскад у вас настроен давно или «по умолчанию», скорее всего, он одновременно теряет часть депозитов и создаёт лишние риски. Мы разбираем его на ваших данных и собираем правила под ваших провайдеров.'),
@@ -419,9 +423,9 @@ DECLINES = {
  ),
  'en': dict(
   title='Card Decline Codes: Why You Can’t Retry Everything',
-  seo_title='Card Decline Codes and Cascading: Why Not Retry Everything | GURO PSP',
-  desc='Why uncontrolled cascading of declines hurts an iGaming operator: soft and hard declines, Visa and Mastercard retry rules, and why every project’s cascade matrix is different.',
-  tag='Cascading', read='4 min',
+  seo_title='Declined Deposits in iGaming: Decline Codes and Cascading | GURO PSP',
+  desc='How to treat declined casino deposits: soft vs hard declines, Visa and Mastercard retry rules, what the player sees, and why every cascade setup is different.',
+  tag='Cascading', read='5 min',
   lead='Cascading recovers some deposits, but only if you understand why the bank declined. Retrying every decline means card scheme fees and damaged relationships with acquirers. Here is why there are no universal rules.',
   body=[
    ('h2', 'soft-hard', 'Not all declines are equal'),
@@ -433,6 +437,10 @@ DECLINES = {
    ('cta', 'routing-cascading'),
    ('h2', '3ds', 'Cascading after 3DS is a separate story'),
    ('p', 'If a player has already passed 3DS and the provider declines the payment, a retry at another provider usually means a new authentication window. Some players leave at that point. Whether such a cascade is worth it depends on the amount, the decline code and the player’s history.'),
+   ('h2', 'player', 'What the player sees after a declined deposit'),
+   ('p', 'For the player, a declined deposit is a dead end unless the cashier explains it. A generic “payment failed” sends some players to support, some to another attempt with the same card and some to a competitor. Yet the decline code already says a lot about what the right next step is — and most cashiers simply throw that information away.'),
+   ('p', 'The message should match the reason without showing the player internal codes. **Insufficient funds** calls for a clear, neutral message and leaves the choice to the player — a different amount, for example — with no “deposit more” pressure and no automatic retries. If the issuer blocks gambling payments, that is the bank’s decision: the cashier should say plainly that the bank declined the payment and must not try to push it through by other routes. Technical errors and timeouts are a different case, where a retry at another provider may be appropriate if the rules allow it.'),
+   ('p', 'Mapping decline reasons to messages and next steps for every provider and method is a job of its own: the same code can mean different things at different acquirers. That is why we review it together with the cascade itself, not separately.'),
    ('h2', 'own', 'Why every matrix is different'),
    ('p', 'A correct cascade matrix isn’t built from a table on the internet but from your own data: which declines, at which providers, for which banks and with what retry results. Two operators in the same geo can have fundamentally different matrices. And it needs regular review — providers and banks change their behaviour.'),
    ('p', 'If your cascade was set up long ago or “by default”, it is probably losing deposits and creating extra risk at the same time. We review it on your data and build rules for your providers.'),
@@ -1359,7 +1367,7 @@ REDUNDANCY = {
 }
 
 WITHDRAWALS = {
- 'slug': 'player-withdrawals-igaming', 'service': 'payments-audit', 'date': '2026-12-15', 'updated': '2026-12-15',
+ 'slug': 'player-withdrawals-igaming', 'related': ['card-decline-codes-cascading', 'improve-deposit-approval-rate'], 'service': 'payments-audit', 'date': '2026-12-15', 'updated': '2026-12-15',
  'ru': dict(
   title='Выплаты игрокам как часть платежей: почему медленный вывод стоит повторных депозитов',
   seo_title='Выплаты игрокам в iGaming: почему вывод влияет на депозиты | GURO PSP',
