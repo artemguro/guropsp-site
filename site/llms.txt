@@ -11,6 +11,7 @@ Pricing: intro call free; consultation EUR 100-150 per hour; initial Tier 1 audi
 - [Routing and cascading](https://guropsp.com/services/routing-cascading/): smart routing, cascades, decline-code handling
 
 ## Articles
+- [Chargebacks and Visa/Mastercard Monitoring Programs: What a Breach Costs an Operator](https://guropsp.com/blog/chargebacks-card-scheme-monitoring-igaming/): Why the dispute ratio decides a casino merchant account’s fate: how Visa VAMP and Mastercard’s program work, what a breach costs, where teams are blind.
 - [PSP Contracts: Where iGaming Operators Lose Money](https://guropsp.com/blog/psp-contracts-igaming/): Discretionary fines, open-ended reserves, payout freezes, undocumented deductions and unilateral changes: which PSP contract terms actually cost operators money.
 - [Player Withdrawals as Part of Payments: Why Slow Payouts Cost Repeat Deposits](https://guropsp.com/blog/player-withdrawals-igaming/): Why slow, failed or unclear payouts hurt repeat deposits: where the time goes, return-to-source, payout method coverage and what regulators already expect.
 - [PSP Redundancy in iGaming: Hidden Single Points of Failure in the Payment Stack](https://guropsp.com/blog/psp-redundancy-igaming/): Why three PSPs in the cashier aren’t redundancy: a shared acquirer, the orchestrator, 3DS, cloud and one method per GEO. What breaks and why it stays hidden.
@@ -30,6 +31,7 @@ Pricing: intro call free; consultation EUR 100-150 per hour; initial Tier 1 audi
 - [Casino Cashier Audit: 10 Questions Worth Answering Honestly](https://guropsp.com/blog/casino-cashier-audit-checklist/): A short self-check for an iGaming cashier: 10 questions about the player path, methods, providers, cascading and analytics that show whether your cashier is losing deposits.
 
 ## Статьи на русском
+- [Чарджбэки и программы мониторинга Visa и Mastercard: что стоит оператору превышение](https://guropsp.com/ru/blog/chargebacks-card-scheme-monitoring-igaming/)
 - [Договор с PSP: где оператор теряет деньги](https://guropsp.com/ru/blog/psp-contracts-igaming/)
 - [Выплаты игрокам как часть платежей: почему медленный вывод стоит повторных депозитов](https://guropsp.com/ru/blog/player-withdrawals-igaming/)
 - [Резервирование PSP в iGaming: скрытые единые точки отказа в платёжном стеке](https://guropsp.com/ru/blog/psp-redundancy-igaming/)

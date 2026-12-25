@@ -52,7 +52,7 @@ run `python3 build.py`, commit both `src/` and `site/`, push to `main`. That's t
 
 ## Content plan (next topics, in order — skip ones already in `ARTICLES`)
 Already covered: approval rate, decline codes, cashier self-check, GEO analysis, PSP selection, smart routing (BIN, sticky, cascades).
-Plan items 1–11 below are all published (item 11, PSP contracts, on 18 Dec 2026). Item 12 is next.
+Plan items 1–12 below are all published (item 12, chargebacks and scheme monitoring, on 25 Dec 2026). Item 13 is next.
 (Cashier self-check and smart routing were expanded to 500+ words on 4 Dec 2026 at Artem's request.)
 1. Payment orchestrator vs in-house gateway: what really differs (payments-audit)
 2. Payment metrics: approval rate vs player conversion vs cost per successful deposit — why teams measure the wrong thing (payments-audit)

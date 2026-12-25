@@ -1552,4 +1552,78 @@ PSP_CONTRACTS = {
  ),
 }
 
-ARTICLES = [GEO, PSP, SMART_ROUTING, APPROVAL, DECLINES, CHECKLIST, ORCHESTRATOR, METRICS, ALERTING, RESERVES, CANADA, ANZ, UK_NL_FR, EMI_BANKS, REDUNDANCY, WITHDRAWALS, PSP_CONTRACTS]
+CHARGEBACKS = {
+ 'slug': 'chargebacks-card-scheme-monitoring-igaming', 'related': ['psp-contracts-igaming', 'rolling-reserve-settlement-delays-igaming'], 'service': 'payments-audit', 'date': '2026-12-25', 'updated': '2026-12-25',
+ 'ru': dict(
+  title='Чарджбэки и программы мониторинга Visa и Mastercard: что стоит оператору превышение',
+  seo_title='Чарджбэки в iGaming: программы мониторинга Visa и Mastercard | GURO PSP',
+  desc='Почему доля споров решает судьбу мерчант-аккаунта казино: как устроены VAMP у Visa и программа чарджбэков Mastercard, что стоит превышение и где оператор слеп.',
+  tag='Чарджбэки', read='6 мин',
+  lead='Чарджбэк обычно считают потерей одного депозита плюс комиссия за спор. Для оператора это лишь видимая часть. Каждый спор и каждое сообщение банка о мошенничестве попадают в счётчики, по которым платёжные системы оценивают мерчанта и его эквайера. Когда счётчик переходит порог, вопрос уже не в деньгах по одной транзакции, а в том, останется ли у вас карточный приём. Разбираем, как это устроено и почему оператор часто узнаёт о проблеме последним.',
+  body=[
+   ('h2', 'why', 'Почему доля споров важнее суммы'),
+   ('p', 'Для эквайера гемблинг — высокорисковая категория, и он отвечает перед Visa и Mastercard за свой портфель мерчантов. Платёжные системы смотрят не на то, сколько денег вы вернули, а на соотношение спорных и мошеннических операций к общему числу транзакций. Поэтому сто чарджбэков по мелким депозитам могут быть опаснее одного крупного: ратио считается в штуках, а не в суммах. Эквайер следит за этой цифрой задолго до порога платёжной системы, и именно она влияет на резерв, условия и желание провайдера продолжать работу.'),
+   ('h2', 'visa', 'Visa: единая программа VAMP'),
+   ('p', 'В 2025 году Visa свела прежние программы мониторинга споров и мошенничества в одну — Visa Acquirer Monitoring Program (VAMP). По материалам Visa, в ратио VAMP для операций без карты входят и споры, и сообщения банков-эмитентов о мошенничестве, а делятся они на число проведённых транзакций. Отсюда важное следствие: сообщение о мошенничестве учитывается, даже если чарджбэка по нему не было. Споры, закрытые через инструменты досудебного урегулирования, и часть случаев, подпадающих под Compelling Evidence 3.0, по данным Visa, не учитываются.'),
+   ('p', 'Порог для мерчанта Visa снижает: в её справке указано, что с 1 апреля 2026 года для регионов Азиатско-Тихоокеанского, Канады, ЕС и США статус «чрезмерного» мерчанта начинается с ратио 1,5% при минимум 1 500 спорах и сообщениях о мошенничестве в месяц, а для региона CEMEA действуют другие минимальные значения. По данным Checkout.com, за превышение начисляется сбор за каждый спор или такую транзакцию. Порог для эквайера при этом гораздо ниже — 0,5–0,7% по всему портфелю. Поэтому эквайер начинает давить на рискового мерчанта задолго до того, как тот сам попадёт в программу.'),
+   ('h2', 'mastercard', 'Mastercard: программа чрезмерных чарджбэков'),
+   ('p', 'У Mastercard действует Excessive Chargeback Program с двумя уровнями. По документации Braintree и Solidgate, уровень ECM начинается со 100 чарджбэков и ратио 1,5% в месяц, уровень HECM — с 300 чарджбэков и 3%. Ратио считается как чарджбэки текущего месяца к транзакциям предыдущего. Сборы растут с каждым месяцем в программе: от тысяч долларов в первые месяцы до десятков тысяч и выше при затяжном нахождении, а выйти можно, только продержавшись ниже порогов три месяца подряд. Отдельно у Mastercard есть программа по мошенническим операциям с собственными критериями.'),
+   ('cta', 'payments-audit'),
+   ('h2', 'blind', 'Почему оператор видит проблему поздно'),
+   ('p', 'Споры приходят с задержкой: игрок оспаривает депозит через недели после операции, поэтому сегодняшние цифры отражают проблемы прошлого месяца. Знаменатель тоже коварен: если объём по карте упал — сезон, перевод трафика на другой метод, отключение провайдера, — ратио растёт, даже когда споров не прибавилось. Кроме того, у оператора обычно несколько провайдеров и мерчант-аккаунтов, а считают платёжные системы по каждому аккаунту отдельно. Сводная доля чарджбэков в отчёте может выглядеть спокойно, пока один аккаунт уже за порогом.'),
+   ('p', 'Пытаться «разбавить» ратио, раскидывая трафик по аккаунтам или дескрипторам, — не решение: это нарушает правила платёжных систем и приводит именно к тому расторжению, которого оператор пытался избежать. А расторжение за чрезмерные чарджбэки может закончиться записью в базе MATCH и закрыть доступ к новым эквайерам.'),
+   ('h2', 'sources', 'Откуда в iGaming берутся споры'),
+   ('ul', [
+     '**Непонятный дескриптор.** Игрок не узнаёт списание в выписке и оспаривает его как незнакомое.',
+     '**Проблемы с выводом.** Когда выплата задерживается или отклонена без объяснений, игрок идёт в банк оспаривать депозит.',
+     '**Украденные карты и мошенничество** — дают сообщения о мошенничестве, которые учитываются в VAMP.',
+     '**Сожаление о проигрыше.** Здесь важны ясная коммуникация и работающие инструменты ответственной игры, а не попытки удержать игрока любой ценой.',
+     '**Двойные списания и неясные статусы** после сбоев и повторов в каскаде.',
+   ]),
+   ('h2', 'parts', 'Из чего состоит задача'),
+   ('p', 'Управление чарджбэками — это не только ответы на споры. Нужно видеть ратио по каждому аккаунту и каждой платёжной системе с учётом задержки, связывать споры с их причинами в кассе, KYC, выплатах и поддержке, понимать, как правила конкретного эквайера и платёжных систем применяются к вашему профилю. Пороги и сборы меняются, а условия эквайера бывают строже правил платёжных систем — актуальные значения стоит сверять со своим провайдером. Мы разбираем это в рамках платёжного аудита со стороны оператора; про то, как доля чарджбэков отражается в договоре и резервах, — в наших статьях о договорах с PSP и резервах.'),
+   ('p', 'Мы не продаём PSP и оркестраторы и не получаем комиссий от провайдеров — выбор остаётся за вами.'),
+  ],
+  faq=[
+   ('Если вернуть деньги игроку, спор не попадёт в ратио?', 'Не всегда. По материалам Visa, сообщения эмитента о мошенничестве учитываются в VAMP отдельно от чарджбэков, а исключаются споры, закрытые через инструменты досудебного урегулирования. Как именно это работает для вашего аккаунта, стоит уточнить у эквайера.'),
+   ('Можно ли считать общую долю чарджбэков по всему бизнесу?', 'Для управления — можно, но платёжные системы оценивают каждый мерчант-аккаунт отдельно. Поэтому смотреть нужно и на сводную цифру, и на каждый аккаунт.'),
+  ],
+ ),
+ 'en': dict(
+  title='Chargebacks and Visa/Mastercard Monitoring Programs: What a Breach Costs an Operator',
+  seo_title='Chargebacks in iGaming: Visa and Mastercard Monitoring | GURO PSP',
+  desc='Why the dispute ratio decides a casino merchant account’s fate: how Visa VAMP and Mastercard’s program work, what a breach costs, where teams are blind.',
+  tag='Chargebacks', read='6 min',
+  lead='A chargeback is usually seen as one lost deposit plus a dispute fee. For an operator that is only the visible part. Every dispute and every issuer fraud report feeds the counters the card schemes use to judge a merchant and its acquirer. Once a counter crosses a threshold, the question is no longer the money on one transaction but whether you keep card acceptance at all. Here is how it works and why operators often find out last.',
+  body=[
+   ('h2', 'why', 'Why the ratio matters more than the amount'),
+   ('p', 'For an acquirer, gambling is a high-risk category, and it answers to Visa and Mastercard for its merchant portfolio. The schemes don’t look at how much money you refunded but at the share of disputed and fraudulent transactions in the total count. So a hundred chargebacks on small deposits can be more dangerous than one large one: the ratio is counted in transactions, not amounts. The acquirer watches this number long before the scheme threshold, and it is what drives your reserve, your terms and the provider’s willingness to keep working with you.'),
+   ('h2', 'visa', 'Visa: a single program, VAMP'),
+   ('p', 'In 2025 Visa merged its earlier dispute and fraud monitoring programs into one — the Visa Acquirer Monitoring Program (VAMP). According to Visa, the VAMP ratio for card-not-present transactions counts both disputes and issuer fraud reports, divided by the number of settled transactions. The consequence: a fraud report counts even if no chargeback follows. Disputes resolved through pre-dispute tools and some cases qualifying under Compelling Evidence 3.0 are, per Visa, excluded.'),
+   ('p', 'Visa is lowering the merchant threshold: its fact sheet says that from 1 April 2026, in the Asia-Pacific, Canada, EU and US regions, a merchant is “excessive” from a 1.5% ratio with at least 1,500 disputes and fraud reports a month, while CEMEA has different minimums. According to Checkout.com, an excessive merchant is charged a fee per dispute or fraud transaction. The acquirer threshold is far lower — 0.5–0.7% across its whole portfolio. That is why an acquirer starts pressing a risky merchant well before the merchant itself enters the program.'),
+   ('h2', 'mastercard', 'Mastercard: the Excessive Chargeback Program'),
+   ('p', 'Mastercard runs an Excessive Chargeback Program with two tiers. According to Braintree’s and Solidgate’s documentation, the ECM tier starts at 100 chargebacks and a 1.5% monthly ratio, the HECM tier at 300 chargebacks and 3%. The ratio is this month’s chargebacks over the previous month’s transactions. Assessments grow with every month in the program — from thousands of dollars in the first months to tens of thousands and more for a prolonged stay — and the only way out is three consecutive months below the thresholds. Mastercard also has a separate fraud program with its own criteria.'),
+   ('cta', 'payments-audit'),
+   ('h2', 'blind', 'Why operators see the problem late'),
+   ('p', 'Disputes arrive with a lag: a player disputes a deposit weeks after the transaction, so today’s numbers reflect last month’s problems. The denominator is treacherous too: if card volume falls — seasonality, traffic moved to another method, a provider switched off — the ratio rises even when disputes don’t. And an operator usually has several providers and merchant accounts, while the schemes count each account separately. A blended chargeback rate in a report can look calm while one account is already over the line.'),
+   ('p', 'Trying to “dilute” the ratio by spreading traffic across accounts or descriptors is not a fix: it breaks scheme rules and leads to exactly the termination the operator was trying to avoid. And termination for excessive chargebacks can end with a MATCH listing that blocks access to new acquirers.'),
+   ('h2', 'sources', 'Where disputes come from in iGaming'),
+   ('ul', [
+     '**An unclear descriptor.** The player doesn’t recognise the charge on a statement and disputes it as unknown.',
+     '**Withdrawal problems.** When a payout is delayed or rejected without explanation, the player goes to the bank to dispute the deposit.',
+     '**Stolen cards and fraud** — these produce issuer fraud reports, which count in VAMP.',
+     '**Regret after losing.** What matters here is clear communication and working responsible gambling tools, not holding on to the player at any cost.',
+     '**Double charges and unclear statuses** after outages and cascade retries.',
+   ]),
+   ('h2', 'parts', 'What the job involves'),
+   ('p', 'Managing chargebacks is more than answering disputes. You need the ratio per account and per scheme with the lag taken into account, a link from each dispute to its cause in the cashier, KYC, payouts or support, and an understanding of how your acquirer and the schemes apply their rules to your profile. Thresholds and fees change, and an acquirer’s terms can be stricter than scheme rules — current values are worth confirming with your provider. We look at this as part of a payments audit, from the operator side; how the chargeback ratio shows up in contracts and reserves is covered in our articles on PSP contracts and reserves.'),
+   ('p', 'We don’t sell PSPs or orchestrators and take no commissions from providers — the choice stays with you.'),
+  ],
+  faq=[
+   ('If we refund the player, does the dispute stay out of the ratio?', 'Not always. According to Visa, issuer fraud reports count in VAMP separately from chargebacks, while disputes resolved through pre-dispute tools are excluded. How this applies to your account is worth confirming with your acquirer.'),
+   ('Can we track one chargeback rate for the whole business?', 'For management, yes, but the schemes assess each merchant account separately. So watch both the blended number and every account.'),
+  ],
+ ),
+}
+
+ARTICLES = [GEO, PSP, SMART_ROUTING, APPROVAL, DECLINES, CHECKLIST, ORCHESTRATOR, METRICS, ALERTING, RESERVES, CANADA, ANZ, UK_NL_FR, EMI_BANKS, REDUNDANCY, WITHDRAWALS, PSP_CONTRACTS, CHARGEBACKS]
